@@ -610,19 +610,19 @@ export default function Home() {
                       title: "Netflix and chill",
                       date: "00/00/0000",
                       desc: "Netflix thì ít chill thì nhiều.",
-                      image: "/12.jpg",
+                      image: "/12.webp",
                     },
                     {
                       title: "Anniversary",
                       date: "11/08/????",
                       desc: "Năm thì có, năm thì không.",
-                      image: "/12.jpg",
+                      image: "/12.webp",
                     },
                     {
                       title: "Wibu",
                       date: "01/01 - 31/12",
                       desc: "Hoạt động thường niên .",
-                      image: "/12.jpg",
+                      image: "/12.webp",
                     },
                   ].map((event, index) => (
                     <motion.div
