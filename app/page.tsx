@@ -777,7 +777,7 @@ export default function Home() {
             {Array.from({ length: 50 }).map((_, index) => (
               <motion.img
                 key={index}
-                src="/petal.png" // Link ảnh cánh hoa
+                src="/petal.webp" // Link ảnh cánh hoa
                 className="absolute w-6 h-6"
                 initial={{
                   top: "-10%",
