@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
-  CalendarIcon,
   MapPinIcon,
   UsersIcon,
   ChevronLeftIcon,
@@ -20,6 +19,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { motion } from "framer-motion"
+import BirthdayCalendar from "@/components/birthday-calendar"
 
 export default function Home() {
   const [currentPage, setCurrentPage] = useState(1)
@@ -34,8 +34,7 @@ export default function Home() {
       role: "Leader",
       avatar: "BB",
       color: "bg-pink-200",
-      imageUrl:
-        "12.jpg",
+      imageUrl: "zxc.webp",
     },
     {
       name: "Kiều Anh",
@@ -52,72 +51,72 @@ export default function Home() {
       imageUrl: "/Hải.png",
     },
     {
-      name: "Inugami Korone",
+      name: "Hoàng Du",
       role: "Thành viên",
-      avatar: "IK",
+      avatar: "HD",
       color: "bg-yellow-200",
-      imageUrl: "/placeholder.svg?height=96&width=96&text=🐶",
+      imageUrl: "/HD.webp",
     },
     {
-      name: "Nekomata Okayu",
+      name: "Hoàng Minh",
       role: "Thành viên",
-      avatar: "NO",
+      avatar: "HM",
       color: "bg-gray-200",
-      imageUrl: "/placeholder.svg?height=96&width=96&text=🐱",
+      imageUrl: "/HM.webp",
     },
     {
-      name: "Shirakami Fubuki",
+      name: "Tịnh Hương",
       role: "Thành viên",
-      avatar: "SF",
+      avatar: "TH",
       color: "bg-white",
       imageUrl: "/placeholder.svg?height=96&width=96&text=🦊",
     },
     {
-      name: "Nakiri Ayame",
+      name: "Khôi Nguyên",
       role: "Thành viên",
-      avatar: "NA",
+      avatar: "KN",
       color: "bg-red-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=👹",
     },
     {
-      name: "Ookami Mio",
+      name: "Hồng Phúc",
       role: "Thành viên",
-      avatar: "OM",
+      avatar: "HP",
       color: "bg-orange-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=🐺",
     },
     {
-      name: "Tokino Sora",
+      name: "Phát Trương",
       role: "Thành viên",
-      avatar: "TS",
+      avatar: "PT",
       color: "bg-indigo-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=☀️",
     },
     {
-      name: "Hoshimachi Suisei",
+      name: "Vân Khánh",
       role: "Thành viên",
-      avatar: "HS",
+      avatar: "VK",
       color: "bg-cyan-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=💫",
     },
     {
-      name: "Amane Kanata",
+      name: "Aki",
       role: "Thành viên",
-      avatar: "AK",
+      avatar: "AKi",
       color: "bg-sky-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=👼",
     },
     {
-      name: "Kiryu Coco",
+      name: "Lâm Nguyễn",
       role: "Thành viên",
-      avatar: "KC",
+      avatar: "LN",
       color: "bg-orange-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=🐉",
     },
     {
-      name: "Tsunomaki Watame",
+      name: "Cẩm Tiên",
       role: "Thành viên",
-      avatar: "TW",
+      avatar: "CT",
       color: "bg-yellow-100",
       imageUrl: "/placeholder.svg?height=96&width=96&text=🐑",
     },
@@ -190,7 +189,7 @@ export default function Home() {
     { name: "Giới thiệu", id: "gioi-thieu" },
     { name: "Thành viên", id: "thanh-vien" },
     { name: "Hoạt động", id: "hoat-dong" },
-    { name: "Liên hệ", id: "lien-he" },
+    { name: "Lịch", id: "lien-he" },
   ]
 
   useEffect(() => {
@@ -235,14 +234,7 @@ export default function Home() {
               <div className="absolute inset-2 rounded-full border-4 border-t-transparent border-r-purple-400 border-b-transparent border-l-transparent animate-spin animation-delay-150"></div>
               <div className="absolute inset-4 rounded-full border-4 border-t-transparent border-r-transparent border-b-pink-300 border-l-transparent animate-spin animation-delay-300"></div>
               <div className="absolute inset-0 flex items-center justify-center">
-
-                <Image
-                  src="/12.jpg"
-                  alt="Logo"
-                  width={32}
-                  height={32}
-                  className="rounded-full"
-                />
+                <Image src="/12.jpg" alt="Logo" width={32} height={32} className="rounded-full" />
               </div>
             </div>
             <h2 className="text-2xl font-bold text-pink-500 animate-pulse">Loading Meow...</h2>
@@ -264,14 +256,7 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="font-bold text-xl text-pink-500 flex items-center gap-2"
               >
-                
-                <Image
-                  src="/8276704.jpg"
-                  alt="Logo"
-                  width={70}
-                  height={70}
-                  className="rounded-full"
-                />
+                <Image src="/8276704.jpg" alt="Logo" width={70} height={70} className="rounded-full" />
                 <span className="font-comic">Meow</span>
               </motion.div>
 
@@ -368,7 +353,11 @@ export default function Home() {
                     variants={slideUp}
                     className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl text-white drop-shadow-md"
                   >
-                    Chào mừng đến với <span className="text-pink-200"><br />Meow</span>
+                    Chào mừng đến với{" "}
+                    <span className="text-pink-200">
+                      <br />
+                      Meow
+                    </span>
                   </motion.h1>
                   <motion.p variants={slideUp} className="max-w-[700px] text-white md:text-xl drop-shadow-md">
                     Cùng nhau làm mình làm mẩy. !
@@ -398,7 +387,6 @@ export default function Home() {
             <motion.section
               id="gioi-thieu"
               className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]"
-
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
@@ -488,7 +476,6 @@ export default function Home() {
             <motion.section
               id="thanh-vien"
               className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]"
-
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
@@ -502,7 +489,7 @@ export default function Home() {
                   <div className="space-y-2">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500">Thành viên nhóm</h2>
                     <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                      Lorem isprum.
+                       Gặp gỡ các thành viên khó tính(Mỗi Bảo Bảo là dễ thương)!
                     </p>
                   </div>
                 </motion.div>
@@ -518,7 +505,8 @@ export default function Home() {
                       whileHover={{ y: -8 }}
                     >
                       <motion.div
-                        className={`relative h-24 w-24 overflow-hidden rounded-full ${member.color} p-1`}
+                        key={index}
+                        className={`relative h-32 w-32 overflow-hidden rounded-full ${member.color} p-1`}
                         whileHover={{ scale: 1.1 }}
                         transition={{ type: "spring", stiffness: 400, damping: 10 }}
                       >
@@ -551,7 +539,6 @@ export default function Home() {
                 {/* Phân trang */}
                 <motion.div
                   className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[url('')] bg-cover bg-fixed bg-center relative flex justify-center items-center gap-2"
-
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
@@ -598,7 +585,6 @@ export default function Home() {
             <motion.section
               id="hoat-dong"
               className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]"
-
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
@@ -627,15 +613,15 @@ export default function Home() {
                       image: "/12.jpg",
                     },
                     {
-                      title: "từ từ update",
-                      date: "00/00/0000",
-                      desc: "từ từ update.",
+                      title: "Anniversary",
+                      date: "11/08/????",
+                      desc: "Năm thì có, năm thì không.",
                       image: "/12.jpg",
                     },
                     {
-                      title: "từ từ update",
-                      date: "00/00/0000",
-                      desc: "từ từ update.",
+                      title: "Wibu",
+                      date: "01/01 - 31/12",
+                      desc: "Hoạt động thường niên .",
                       image: "/12.jpg",
                     },
                   ].map((event, index) => (
@@ -670,7 +656,7 @@ export default function Home() {
                             size="sm"
                             className="border-pink-200 text-pink-500 hover:bg-pink-50"
                           >
-                            <HeartIcon className="mr-2 h-4 w-4" /> không có gì để xem
+                            <HeartIcon className="mr-2 h-4 w-4" /> Để cho đẹp chứ không có tác dụng
                           </Button>
                         </CardFooter>
                       </Card>
@@ -684,143 +670,28 @@ export default function Home() {
             <motion.section
               id="lien-he"
               className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]"
-
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
               variants={fadeIn}
             >
-              <div className="container px-4 md:px-6">
+              <div className="container px-4 md:px-6 relative">
                 <motion.div
                   className="flex flex-col items-center justify-center space-y-4 text-center"
                   variants={slideUp}
                 >
                   <div className="space-y-2">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500">
-                     UPDATE
+                      Sinh nhật thành viên
                     </h2>
                     <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                      Đang trong tình trạng update
+                      Xem được lịch thôi hẹn phần chúc vào ver 1.xx!
                     </p>
                   </div>
                 </motion.div>
 
-                <div className="mx-auto max-w-5xl py-12">
-                  {/* FAQ Accordion */}
-                  <div className="grid gap-4 md:gap-8">
-                    {[
-                      {
-                        question: "Đang trong tình trạng update",
-                        answer:
-                          "Đang trong tình trạng update",
-                      },
-                      {
-                        question: "Đang trong tình trạng update",
-                        answer:
-                          "Đang trong tình trạng update",
-                      },
-                      {
-                        question: "Đang trong tình trạng update",
-                        answer:
-                          "Đang trong tình trạng update",
-                      },
-                      {
-                        question: "Đang trong tình trạng update",
-                        answer:
-                          "Đang trong tình trạng update",
-                      },
-                      {
-                        question: "Đang trong tình trạng update",
-                        answer:
-                          "Đang trong tình trạng update",
-                      },
-                    ].map((faq, index) => (
-                      <motion.div
-                        key={index}
-                        className="rounded-lg border border-pink-200 bg-white shadow-sm"
-                        initial={{ y: 20, opacity: 0 }}
-                        whileInView={{ y: 0, opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: index * 0.1 }}
-                      >
-                        <details className="group [&_summary::-webkit-details-marker]:hidden">
-                          <summary className="flex cursor-pointer items-center justify-between gap-1.5 p-4 text-pink-500 font-medium">
-                            <h3 className="text-lg font-medium">{faq.question}</h3>
-                            <div className="group-open:rotate-180 transition-transform">
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="h-5 w-5"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              >
-                                <polyline points="6 9 12 15 18 9" />
-                              </svg>
-                            </div>
-                          </summary>
-                          <div className="border-t border-pink-100 p-4 text-gray-600">
-                            <p>{faq.answer}</p>
-                          </div>
-                        </details>
-                      </motion.div>
-                    ))}
-                  </div>
-
-                  {/* Đăng ký nhận thông báo */}
-                  <motion.div
-                    className="mt-16 rounded-xl bg-white p-6 shadow-md border border-pink-100"
-                    initial={{ y: 30, opacity: 0 }}
-                    whileInView={{ y: 0, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    <div className="flex flex-col items-center text-center space-y-4">
-                      <motion.div
-                        className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-pink-100"
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="h-8 w-8 text-pink-500"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                        </svg>
-                      </motion.div>
-                      <div className="space-y-2">
-                        <h3 className="text-2xl font-bold text-pink-500">Ring Ring</h3>
-                        <p className="text-gray-500 max-w-[600px]">
-                          không biết thêm cái này làm gì,để sau này update cái mới
-                        </p>
-                      </div>
-                      <div className="flex w-full max-w-md flex-col gap-2 sm:flex-row">
-                        <input
-                          type="email"
-                          placeholder="demo"
-                          className="flex h-10 w-full rounded-md border border-pink-200 bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        />
-                        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                          <Button className="bg-pink-500 hover:bg-pink-600">
-                            <HeartIcon className="mr-2 h-4 w-4" /> ????
-                          </Button>
-                        </motion.div>
-                      </div>
-                      <p className="text-xs text-gray-400">
-                        Chúng tôi tôn không quyền riêng tư của bạn và sẽ chia sẻ thông tin của bạn.
-                      </p>
-                    </div>
-                  </motion.div>
-                </div>
+                {/* Component lịch sinh nhật */}
+                <BirthdayCalendar />
               </div>
             </motion.section>
           </main>
@@ -834,7 +705,16 @@ export default function Home() {
           >
             <div className="container flex flex-col items-center justify-center gap-4 md:flex-row md:justify-between">
               <p className="text-center text-sm leading-loose text-gray-500 md:text-left">
-              © 2025 Create by . <a href="https://www.facebook.com/mou.guyn/" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline"> Bảo Bảo</a>
+                © 2025 Create by .{" "}
+                <a
+                  href="https://www.facebook.com/mou.guyn/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-500 hover:underline"
+                >
+                  {" "}
+                  Bảo Bảo
+                </a>
               </p>
               <div className="flex gap-4">
                 {[
@@ -892,39 +772,39 @@ export default function Home() {
         </>
       )}
       {!isLoading && (
-  <div className="fixed inset-0 pointer-events-none z-50">
-    <div className="absolute top-0 left-0 w-full h-full overflow-hidden">
-      {Array.from({ length: 50 }).map((_, index) => (
-        <motion.img
-          key={index}
-          src="/petal.png" // Link ảnh cánh hoa
-          className="absolute w-6 h-6"
-          initial={{
-            top: "-10%",
-            left: `${Math.random() * 100}%`,
-            opacity: Math.random() * 0.5 + 0.3, // Giảm độ mờ ban đầu (30% - 80%)
-            scale: Math.random() * 0.5 + 0.8, // Cánh hoa to hơn chút
-            rotate: Math.random() * 360,
-          }}
-          animate={{
-            top: "100%",
-            opacity: 0,
-            rotate: Math.random() * 360 + 180,
-          }}
-          transition={{
-            duration: Math.random() * 8 + 6, // Tăng thời gian rơi (4 - 10s)
-            delay: Math.random() * 5, // Giữ hiệu ứng rơi ngẫu nhiên
-            ease: "easeOut",
-            repeat: Infinity,
-          }}
-          style={{
-            transformOrigin: "center",
-          }}
-        />
-      ))}
-    </div>
-  </div>
-)}
+        <div className="fixed inset-0 pointer-events-none z-50">
+          <div className="absolute top-0 left-0 w-full h-full overflow-hidden">
+            {Array.from({ length: 50 }).map((_, index) => (
+              <motion.img
+                key={index}
+                src="/petal.png" // Link ảnh cánh hoa
+                className="absolute w-6 h-6"
+                initial={{
+                  top: "-10%",
+                  left: `${Math.random() * 100}%`,
+                  opacity: Math.random() * 0.5 + 0.3, // Giảm độ mờ ban đầu (30% - 80%)
+                  scale: Math.random() * 0.5 + 0.8, // Cánh hoa to hơn chút
+                  rotate: Math.random() * 360,
+                }}
+                animate={{
+                  top: "100%",
+                  opacity: 0,
+                  rotate: Math.random() * 360 + 180,
+                }}
+                transition={{
+                  duration: Math.random() * 8 + 6, // Tăng thời gian rơi (4 - 10s)
+                  delay: Math.random() * 5, // Giữ hiệu ứng rơi ngẫu nhiên
+                  ease: "easeOut",
+                  repeat: Number.POSITIVE_INFINITY,
+                }}
+                style={{
+                  transformOrigin: "center",
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }
