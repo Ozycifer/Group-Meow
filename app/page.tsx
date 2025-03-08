@@ -34,7 +34,7 @@ export default function Home() {
       role: "Leader",
       avatar: "BB",
       color: "bg-pink-200",
-      imageUrl: "zxc.webp",
+      imageUrl: "/zxc.webp",
     },
     {
       name: "Kiều Anh",
@@ -220,6 +220,18 @@ export default function Home() {
       },
     },
   }
+
+  useEffect(() => {
+    const handleImageError = (event) => {
+      console.error("Image failed to load:", event.target.src)
+    }
+
+    document.addEventListener("error", handleImageError, true)
+
+    return () => {
+      document.removeEventListener("error", handleImageError, true)
+    }
+  }, [])
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-b from-yellow-50 to-orange-50">
@@ -489,7 +501,7 @@ export default function Home() {
                   <div className="space-y-2">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500">Thành viên nhóm</h2>
                     <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                       Gặp gỡ các thành viên khó tính(Mỗi Bảo Bảo là dễ thương)!
+                      Gặp gỡ các thành viên khó tính(Mỗi Bảo Bảo là dễ thương)!
                     </p>
                   </div>
                 </motion.div>
@@ -514,6 +526,9 @@ export default function Home() {
                           <AvatarImage
                             src={member.imageUrl || `/placeholder.svg?height=96&width=96&text=${member.avatar}`}
                             alt={member.name}
+                            onError={(e) => {
+                              e.currentTarget.src = `/placeholder.svg?height=96&width=96&text=${member.avatar}`
+                            }}
                           />
                           <AvatarFallback className="bg-pink-100 text-pink-500">{member.avatar}</AvatarFallback>
                         </Avatar>
