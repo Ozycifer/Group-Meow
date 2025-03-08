@@ -5,6 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   MapPinIcon,
   UsersIcon,
@@ -21,8 +22,6 @@ import { motion } from "framer-motion"
 import BirthdayCalendar from "@/components/birthday-calendar"
 
 export default function Home() {
-  // Thêm state để kiểm soát hiệu ứng cánh hoa
-  const [showPetals, setShowPetals] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -221,29 +220,6 @@ export default function Home() {
       },
     },
   }
-
-  useEffect(() => {
-    const handleImageError = (event) => {
-      console.error("Image failed to load:", event.target.src)
-    }
-
-    document.addEventListener("error", handleImageError, true)
-
-    return () => {
-      document.removeEventListener("error", handleImageError, true)
-    }
-  }, [])
-
-  // Thêm useEffect để chỉ hiển thị cánh hoa sau khi trang đã tải xong
-  useEffect(() => {
-    if (!isLoading) {
-      // Đợi 1 giây sau khi trang tải xong rồi mới hiển thị cánh hoa
-      const timer = setTimeout(() => {
-        setShowPetals(true)
-      }, 1000)
-      return () => clearTimeout(timer)
-    }
-  }, [isLoading])
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-b from-yellow-50 to-orange-50">
@@ -499,7 +475,7 @@ export default function Home() {
             {/* Thành viên */}
             <motion.section
               id="thanh-vien"
-              className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE] relative z-10"
+              className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
@@ -513,7 +489,7 @@ export default function Home() {
                   <div className="space-y-2">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500">Thành viên nhóm</h2>
                     <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                      Gặp gỡ các thành viên khó tính(Mỗi Bảo Bảo là dễ thương)!
+                       Gặp gỡ các thành viên khó tính(Mỗi Bảo Bảo là dễ thương)!
                     </p>
                   </div>
                 </motion.div>
@@ -528,19 +504,21 @@ export default function Home() {
                       transition={{ duration: 0.4, delay: index * 0.05 }}
                       whileHover={{ y: -8 }}
                     >
-                      <div className={`relative h-32 w-32 overflow-hidden rounded-full ${member.color} p-1`}>
-                        <div className="h-full w-full rounded-full overflow-hidden">
-                          <img
+                      <motion.div
+                        key={index}
+                        className={`relative h-32 w-32 overflow-hidden rounded-full ${member.color} p-1`}
+                        whileHover={{ scale: 1.1 }}
+                        transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                      >
+                        <Avatar className="h-full w-full">
+                          <AvatarImage
                             src={member.imageUrl || `/placeholder.svg?height=96&width=96&text=${member.avatar}`}
                             alt={member.name}
-                            className="h-full w-full object-cover"
-                            onError={(e) => {
-                              e.currentTarget.src = `/placeholder.svg?height=96&width=96&text=${member.avatar}`
-                            }}
                           />
-                        </div>
+                          <AvatarFallback className="bg-pink-100 text-pink-500">{member.avatar}</AvatarFallback>
+                        </Avatar>
                         <div className="absolute inset-0 rounded-full bg-pink-500/0 group-hover:bg-pink-500/10 transition-colors"></div>
-                      </div>
+                      </motion.div>
                       <div className="space-y-1 text-center">
                         <h3 className="font-semibold text-pink-500">{member.name}</h3>
                         <p className="text-sm text-gray-500">{member.role}</p>
@@ -793,19 +771,19 @@ export default function Home() {
           </motion.footer>
         </>
       )}
-      {!isLoading && showPetals && (
-        <div className="fixed inset-0 pointer-events-none z-0">
+      {!isLoading && (
+        <div className="fixed inset-0 pointer-events-none z-50">
           <div className="absolute top-0 left-0 w-full h-full overflow-hidden">
-            {Array.from({ length: 20 }).map((_, index) => (
+            {Array.from({ length: 50 }).map((_, index) => (
               <motion.img
                 key={index}
-                src="/petal.webp"
+                src="/petal.webp" // Link ảnh cánh hoa
                 className="absolute w-6 h-6"
                 initial={{
                   top: "-10%",
                   left: `${Math.random() * 100}%`,
-                  opacity: Math.random() * 0.3 + 0.2,
-                  scale: Math.random() * 0.3 + 0.5,
+                  opacity: Math.random() * 0.5 + 0.3, // Giảm độ mờ ban đầu (30% - 80%)
+                  scale: Math.random() * 0.5 + 0.8, // Cánh hoa to hơn chút
                   rotate: Math.random() * 360,
                 }}
                 animate={{
@@ -814,8 +792,8 @@ export default function Home() {
                   rotate: Math.random() * 360 + 180,
                 }}
                 transition={{
-                  duration: Math.random() * 8 + 6,
-                  delay: Math.random() * 5,
+                  duration: Math.random() * 8 + 6, // Tăng thời gian rơi (4 - 10s)
+                  delay: Math.random() * 5, // Giữ hiệu ứng rơi ngẫu nhiên
                   ease: "easeOut",
                   repeat: Number.POSITIVE_INFINITY,
                 }}
