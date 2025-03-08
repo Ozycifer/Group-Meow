@@ -234,7 +234,7 @@ export default function Home() {
               <div className="absolute inset-2 rounded-full border-4 border-t-transparent border-r-purple-400 border-b-transparent border-l-transparent animate-spin animation-delay-150"></div>
               <div className="absolute inset-4 rounded-full border-4 border-t-transparent border-r-transparent border-b-pink-300 border-l-transparent animate-spin animation-delay-300"></div>
               <div className="absolute inset-0 flex items-center justify-center">
-                <Image src="/12.jpg" alt="Logo" width={32} height={32} className="rounded-full" />
+                <Image src="/12.webp" alt="Logo" width={32} height={32} className="rounded-full" />
               </div>
             </div>
             <h2 className="text-2xl font-bold text-pink-500 animate-pulse">Loading Meow...</h2>
@@ -256,7 +256,7 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="font-bold text-xl text-pink-500 flex items-center gap-2"
               >
-                <Image src="/8276704.jpg" alt="Logo" width={70} height={70} className="rounded-full" />
+                <Image src="/8276704.webp" alt="Logo" width={70} height={70} className="rounded-full" />
                 <span className="font-comic">Meow</span>
               </motion.div>
 
@@ -331,7 +331,7 @@ export default function Home() {
               initial="hidden"
               animate="visible"
               variants={fadeIn}
-              className="w-full py-12 md:py-24 lg:py-32 bg-[url('/8276765.jpg')] bg-cover bg-center relative" // Using Option 1 here.  You can change this line to use Option 2 or 3.
+              className="w-full py-12 md:py-24 lg:py-32 bg-[url('/8276765.webp')] bg-cover bg-center relative" // Using Option 1 here.  You can change this line to use Option 2 or 3.
             >
               <div className="absolute inset-0 bg-pink-500/30 backdrop-blur-[2px]"></div>
               <div className="container px-4 md:px-6 relative">
@@ -465,7 +465,7 @@ export default function Home() {
                     <img
                       alt="Hình ảnh nhóm anime"
                       className="aspect-video object-cover rounded-xl shadow-lg"
-                      src="/animeow.jpg"
+                      src="/animeow.webp"
                     />
                   </motion.div>
                 </div>

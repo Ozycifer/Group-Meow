@@ -463,7 +463,7 @@ export default function BirthdayCalendar() {
             <div className="text-center py-8">
               <div className="inline-block mb-4">
                 <Image
-                  src="/placeholder.svg?height=80&width=80&text=😢"
+                  src="/cryy.webp"
                   alt="Không có sinh nhật"
                   width={80}
                   height={80}
