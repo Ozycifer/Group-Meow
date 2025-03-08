@@ -11,7 +11,7 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   title: "Meow",
-  description: "Website cho nhóm anime của chúng tôi",
+  description: "Website của Meow",
     generator: 'v0.dev'
 }
 
