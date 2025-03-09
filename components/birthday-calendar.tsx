@@ -15,8 +15,7 @@ const memberBirthdays = [
     date: "16/2",
     avatar: "BB",
     color: "bg-pink-200",
-    imageUrl:
-      "zxc.webp",
+    imageUrl: "zxc.webp",
   },
   {
     name: "Kiều Anh",
@@ -270,11 +269,11 @@ export default function BirthdayCalendar() {
           initial={{ y: 20, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
           <div className="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-100 max-w-3xl mx-auto">
             <div className="flex flex-col md:flex-row items-center gap-6">
-              <div className="relative w-32 h-32 flex-shrink-0">
+              <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0">
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-pink-300 to-purple-300 animate-pulse"></div>
                 <div className="absolute inset-2 rounded-full bg-white flex items-center justify-center overflow-hidden">
                   <Image
@@ -282,7 +281,8 @@ export default function BirthdayCalendar() {
                     alt={nextBirthday.name}
                     width={100}
                     height={100}
-                    className="rounded-full object-cover animate-float"
+                    className="rounded-full object-cover"
+                    loading="lazy"
                   />
                 </div>
               </div>
@@ -305,10 +305,10 @@ export default function BirthdayCalendar() {
       {/* Lịch sinh nhật */}
       <motion.div
         className="bg-white/90 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-100"
-        initial={{ y: 30, opacity: 0 }}
+        initial={{ y: 20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.2 }}
+        transition={{ duration: 0.5, delay: 0.1 }}
       >
         {/* Điều hướng tháng */}
         <div className="flex items-center justify-between mb-6">
@@ -341,10 +341,9 @@ export default function BirthdayCalendar() {
               const isCurrentMonth = day > 0 && day <= daysInMonth
               const hasBirthday = isCurrentMonth && isBirthday(day)
               const isTodayDate = isCurrentMonth && isToday(day)
-              const birthdayMember = hasBirthday ? getBirthdayMember(day) : null
 
               return (
-                <motion.div
+                <div
                   key={i}
                   className={`relative rounded-lg p-2 ${
                     isCurrentMonth
@@ -353,31 +352,21 @@ export default function BirthdayCalendar() {
                         : "hover:bg-pink-50"
                       : "text-gray-300"
                   } ${hasBirthday ? "cursor-pointer" : ""}`}
-                  whileHover={hasBirthday ? { scale: 1.05 } : {}}
                 >
                   {isCurrentMonth && (
                     <>
                       <span>{day}</span>
                       {hasBirthday && (
-                        <motion.div
-                          className="absolute bottom-1 right-1 w-3 h-3 rounded-full bg-pink-500"
-                          initial={{ scale: 0.8 }}
-                          animate={{ scale: [0.8, 1.2, 0.8] }}
-                          transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2 }}
-                        />
+                        <div className="absolute bottom-1 right-1 w-3 h-3 rounded-full bg-pink-500"></div>
                       )}
                       {hasBirthday && (
-                        <motion.div
-                          className="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center z-10"
-                          animate={{ rotate: [0, 10, -10, 0] }}
-                          transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2 }}
-                        >
+                        <div className="absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center z-10">
                           <span className="text-xs">🎂</span>
-                        </motion.div>
+                        </div>
                       )}
                     </>
                   )}
-                </motion.div>
+                </div>
               )
             })}
           </div>
@@ -415,28 +404,26 @@ export default function BirthdayCalendar() {
                 <motion.div
                   key={index}
                   className="flex items-center gap-4 p-3 rounded-lg bg-white shadow-sm border border-pink-50 hover:shadow-md transition-shadow"
-                  initial={{ x: index % 2 === 0 ? -20 : 20, opacity: 0 }}
-                  whileInView={{ x: 0, opacity: 1 }}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                  transition={{ duration: 0.3, delay: index * 0.1 }}
                   whileHover={{ y: -5 }}
                 >
-                  <div className={`relative h-12 w-12 overflow-hidden rounded-full ${member.color} p-0.5`}>
+                  <div
+                    className={`relative h-10 w-10 sm:h-12 sm:w-12 overflow-hidden rounded-full ${member.color} p-0.5`}
+                  >
                     <Avatar className="h-full w-full">
-                      <AvatarImage src={member.imageUrl} alt={member.name} />
+                      <AvatarImage src={member.imageUrl} alt={member.name} loading="lazy" />
                       <AvatarFallback className="bg-pink-100 text-pink-500">{member.avatar}</AvatarFallback>
                     </Avatar>
-                    <motion.div
-                      className="absolute -top-2 -right-2 w-6 h-6 flex items-center justify-center"
-                      animate={{ rotate: [0, 10, -10, 0] }}
-                      transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2, delay: index * 0.5 }}
-                    >
+                    <div className="absolute -top-2 -right-2 w-6 h-6 flex items-center justify-center">
                       <span className="text-sm">🎂</span>
-                    </motion.div>
+                    </div>
                   </div>
                   <div>
-                    <h5 className="font-medium text-gray-800">{member.name}</h5>
-                    <p className="text-sm text-pink-500">{member.date}</p>
+                    <h5 className="font-medium text-sm sm:text-base text-gray-800">{member.name}</h5>
+                    <p className="text-xs sm:text-sm text-pink-500">{member.date}</p>
                   </div>
                   <Button
                     variant="ghost"
@@ -453,7 +440,7 @@ export default function BirthdayCalendar() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     >
-                      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
                     </svg>
                   </Button>
                 </motion.div>
@@ -468,6 +455,7 @@ export default function BirthdayCalendar() {
                   width={80}
                   height={80}
                   className="mx-auto"
+                  loading="lazy"
                 />
               </div>
               <p className="text-gray-500">Không có sinh nhật nào trong tháng này</p>
@@ -476,13 +464,7 @@ export default function BirthdayCalendar() {
         </div>
 
         {/* Thêm sinh nhật */}
-        <motion.div
-          className="mt-8 text-center"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-        >
+        <div className="mt-8 text-center">
           <Button className="bg-pink-500 hover:bg-pink-600">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -499,16 +481,16 @@ export default function BirthdayCalendar() {
             </svg>
             Thêm sinh nhật (Update ver 1.xx)
           </Button>
-        </motion.div>
+        </div>
       </motion.div>
 
       {/* Kỷ niệm sinh nhật */}
       <motion.div
         className="mt-8 bg-white/90 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-100"
-        initial={{ y: 30, opacity: 0 }}
+        initial={{ y: 20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.4 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
       >
         <h4 className="text-lg font-semibold text-pink-500 mb-4 flex items-center">
           <svg
@@ -533,16 +515,10 @@ export default function BirthdayCalendar() {
             "/placeholder.svg?height=150&width=150&text=🎁",
             "/placeholder.svg?height=150&width=150&text=🍰",
             "/placeholder.svg?height=150&width=150&text=🎊",
-            
           ].map((src, index) => (
-            <motion.div
+            <div
               key={index}
-              className="relative rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow"
-              whileHover={{ scale: 1.05 }}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 * index }}
+              className="relative rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow transform hover:-translate-y-1"
             >
               <Image
                 src={src || "/placeholder.svg"}
@@ -550,11 +526,12 @@ export default function BirthdayCalendar() {
                 width={150}
                 height={150}
                 className="w-full h-auto object-cover aspect-square"
+                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity flex items-end">
                 <p className="text-white text-sm p-2">Sinh nhật Bảo Bảo 2024</p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
@@ -180,7 +180,7 @@ export default function Home() {
       }
     }
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -201,14 +201,26 @@ export default function Home() {
     return () => clearTimeout(timer)
   }, [])
 
+  // Tạo mảng cánh hoa với các thuộc tính ngẫu nhiên
+  const petalConfigs = useMemo(() => {
+    return Array.from({ length: 10 }).map(() => ({
+      left: `${Math.random() * 100}%`,
+      delay: Math.random() * 5,
+      duration: Math.random() * 8 + 6,
+      scale: Math.random() * 0.5 + 0.8,
+      rotate: Math.random() * 360,
+    }))
+  }, [])
+
+  // Animations
   const fadeIn = {
     hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { duration: 0.6 } },
+    visible: { opacity: 1, transition: { duration: 0.5 } },
   }
 
   const slideUp = {
-    hidden: { y: 50, opacity: 0 },
-    visible: { y: 0, opacity: 1, transition: { duration: 0.6 } },
+    hidden: { y: 30, opacity: 0 },
+    visible: { y: 0, opacity: 1, transition: { duration: 0.5 } },
   }
 
   const staggerContainer = {
@@ -216,15 +228,13 @@ export default function Home() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
+        staggerChildren: 0.1,
       },
     },
   }
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-b from-yellow-50 to-orange-50">
-      {" "}
-      {/* Changed background color here */}
       {/* Loading Screen */}
       {isLoading ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-r from-pink-100 to-purple-100">
@@ -234,7 +244,7 @@ export default function Home() {
               <div className="absolute inset-2 rounded-full border-4 border-t-transparent border-r-purple-400 border-b-transparent border-l-transparent animate-spin animation-delay-150"></div>
               <div className="absolute inset-4 rounded-full border-4 border-t-transparent border-r-transparent border-b-pink-300 border-l-transparent animate-spin animation-delay-300"></div>
               <div className="absolute inset-0 flex items-center justify-center">
-                <Image src="/12.jpg" alt="Logo" width={32} height={32} className="rounded-full" />
+                <Image src="/12.jpg" alt="Logo" width={32} height={32} className="rounded-full" priority />
               </div>
             </div>
             <h2 className="text-2xl font-bold text-pink-500 animate-pulse">Loading Meow...</h2>
@@ -244,19 +254,21 @@ export default function Home() {
         <>
           {/* Header */}
           <motion.header
-            initial={{ y: -100, opacity: 0 }}
+            initial={{ y: -50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${isScrolled ? "bg-white/95 shadow-sm" : "bg-white/80"} backdrop-blur supports-[backdrop-filter]:bg-white/60`}
+            transition={{ duration: 0.4 }}
+            className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
+              isScrolled ? "bg-white/95 shadow-sm" : "bg-white/80"
+            } backdrop-blur supports-[backdrop-filter]:bg-white/60`}
           >
             <div className="container flex h-16 items-center justify-between">
               <motion.div
                 initial={{ x: -20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
                 className="font-bold text-xl text-pink-500 flex items-center gap-2"
               >
-                <Image src="/8276704.jpg" alt="Logo" width={70} height={70} className="rounded-full" />
+                <Image src="/8276704.jpg" alt="Logo" width={70} height={70} className="rounded-full" priority />
                 <span className="font-comic">Meow</span>
               </motion.div>
 
@@ -267,14 +279,12 @@ export default function Home() {
                 variants={staggerContainer}
                 className="hidden md:flex gap-6"
               >
-                {navItems.map((item, index) => (
+                {navItems.map((item) => (
                   <motion.button
                     key={item.id}
                     variants={fadeIn}
                     onClick={() => scrollToSection(item.id)}
                     className="text-pink-400 hover:text-pink-600 transition-colors font-medium cursor-pointer"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
                   >
                     {item.name}
                   </motion.button>
@@ -291,12 +301,9 @@ export default function Home() {
                   </SheetTrigger>
                   <SheetContent side="right" className="w-[250px] sm:w-[300px] bg-white">
                     <nav className="flex flex-col gap-4 mt-8">
-                      {navItems.map((item, index) => (
-                        <motion.button
+                      {navItems.map((item) => (
+                        <button
                           key={item.id}
-                          initial={{ x: 20, opacity: 0 }}
-                          animate={{ x: 0, opacity: 1 }}
-                          transition={{ duration: 0.3, delay: index * 0.1 }}
                           onClick={() => {
                             scrollToSection(item.id)
                             document
@@ -306,7 +313,7 @@ export default function Home() {
                           className="text-pink-500 hover:text-pink-600 transition-colors font-medium py-2 text-left text-lg"
                         >
                           {item.name}
-                        </motion.button>
+                        </button>
                       ))}
                     </nav>
                   </SheetContent>
@@ -316,7 +323,7 @@ export default function Home() {
               <motion.div
                 initial={{ x: 20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
               >
                 <Button className="bg-pink-500 hover:bg-pink-600">
                   <HeartIcon className="mr-2 h-4 w-4" /> Tham gia
@@ -327,12 +334,7 @@ export default function Home() {
 
           <main className="flex-1">
             {/* Hero Section */}
-            <motion.section
-              initial="hidden"
-              animate="visible"
-              variants={fadeIn}
-              className="w-full py-12 md:py-24 lg:py-32 bg-[url('/8276765.jpg')] bg-cover bg-center relative" // Using Option 1 here.  You can change this line to use Option 2 or 3.
-            >
+            <section className="w-full py-12 md:py-24 lg:py-32 bg-[url('/8276765.jpg')] bg-cover bg-center relative">
               <div className="absolute inset-0 bg-pink-500/30 backdrop-blur-[2px]"></div>
               <div className="container px-4 md:px-6 relative">
                 <motion.div
@@ -341,12 +343,7 @@ export default function Home() {
                   variants={staggerContainer}
                   className="flex flex-col items-center space-y-4 text-center"
                 >
-                  <motion.div
-                    variants={slideUp}
-                    className="inline-block mb-4"
-                    animate={{ y: [0, -10, 0] }}
-                    transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2 }}
-                  >
+                  <motion.div variants={slideUp} className="inline-block mb-4">
                     <Badge className="px-4 py-2 text-lg bg-white text-pink-500 rounded-full">✨ Meow ✨</Badge>
                   </motion.div>
                   <motion.h1
@@ -381,21 +378,17 @@ export default function Home() {
                   </motion.div>
                 </motion.div>
               </div>
-            </motion.section>
+            </section>
 
             {/* Giới thiệu */}
-            <motion.section
-              id="gioi-thieu"
-              className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={fadeIn}
-            >
+            <section id="gioi-thieu" className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]">
               <div className="container px-4 md:px-6">
                 <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
                   className="flex flex-col items-center justify-center space-y-4 text-center"
-                  variants={slideUp}
                 >
                   <div className="space-y-2">
                     <div className="inline-block rounded-full bg-pink-100 px-4 py-1 text-sm font-medium text-pink-500">
@@ -412,10 +405,10 @@ export default function Home() {
                 <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 lg:grid-cols-2 lg:gap-12">
                   <motion.div
                     className="flex flex-col justify-center space-y-4"
-                    initial={{ x: -50, opacity: 0 }}
+                    initial={{ x: -30, opacity: 0 }}
                     whileInView={{ x: 0, opacity: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
+                    transition={{ duration: 0.5 }}
                   >
                     <ul className="grid gap-6">
                       {[
@@ -435,13 +428,13 @@ export default function Home() {
                           desc: "Là điều mà hiện tại và cả tương lai không bao giờ làm được.",
                         },
                       ].map((item, index) => (
-                        <motion.li
+                        <motion.div
                           key={index}
                           className="flex items-center gap-3"
-                          initial={{ y: 20, opacity: 0 }}
+                          initial={{ y: 10, opacity: 0 }}
                           whileInView={{ y: 0, opacity: 1 }}
                           viewport={{ once: true }}
-                          transition={{ duration: 0.4, delay: index * 0.1 }}
+                          transition={{ duration: 0.3, delay: index * 0.1 }}
                         >
                           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-pink-100">
                             {item.icon}
@@ -450,41 +443,37 @@ export default function Home() {
                             <h3 className="font-semibold text-pink-500">{item.title}</h3>
                             <p className="text-sm text-gray-500">{item.desc}</p>
                           </div>
-                        </motion.li>
+                        </motion.div>
                       ))}
                     </ul>
                   </motion.div>
                   <motion.div
                     className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
-                    initial={{ x: 50, opacity: 0 }}
+                    initial={{ x: 30, opacity: 0 }}
                     whileInView={{ x: 0, opacity: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.5 }}
                   >
                     <img
                       alt="Hình ảnh nhóm anime"
                       className="aspect-video object-cover rounded-xl shadow-lg"
                       src="/animeow.jpg"
+                      loading="lazy"
                     />
                   </motion.div>
                 </div>
               </div>
-            </motion.section>
+            </section>
 
             {/* Thành viên */}
-            <motion.section
-              id="thanh-vien"
-              className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={fadeIn}
-            >
+            <section id="thanh-vien" className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]">
               <div className="container px-4 md:px-6">
                 <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
                   className="flex flex-col items-center justify-center space-y-4 text-center"
-                  variants={slideUp}
                 >
                   <div className="space-y-2">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500">Thành viên nhóm</h2>
@@ -498,52 +487,39 @@ export default function Home() {
                     <motion.div
                       key={index}
                       className="group flex flex-col items-center space-y-2 sm:space-y-4 rounded-xl bg-white p-3 sm:p-4 shadow-md transition-all hover:shadow-lg hover:-translate-y-1"
-                      initial={{ y: 50, opacity: 0 }}
+                      initial={{ y: 20, opacity: 0 }}
                       whileInView={{ y: 0, opacity: 1 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.05 }}
-                      whileHover={{ y: -8 }}
+                      transition={{ duration: 0.3, delay: index * 0.05 }}
                     >
-                      <motion.div
-                        key={index}
-                        className={`relative h-24 w-24 md:h-28 md:w-28 lg:h-32 lg:w-32 overflow-hidden rounded-full ${member.color} p-1`}
-                        whileHover={{ scale: 1.1 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                      <div
+                        className={`relative h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 lg:h-32 lg:w-32 overflow-hidden rounded-full ${member.color} p-1`}
                       >
                         <Avatar className="h-full w-full">
                           <AvatarImage
                             src={member.imageUrl || `/placeholder.svg?height=96&width=96&text=${member.avatar}`}
                             alt={member.name}
+                            loading="lazy"
                           />
                           <AvatarFallback className="bg-pink-100 text-pink-500">{member.avatar}</AvatarFallback>
                         </Avatar>
                         <div className="absolute inset-0 rounded-full bg-pink-500/0 group-hover:bg-pink-500/10 transition-colors"></div>
-                      </motion.div>
-                      <div className="space-y-1 text-center">
-                        <h3 className="font-semibold text-sm sm:text-base text-pink-500">{member.name}</h3>
-                        <p className="text-xs sm:text-sm text-gray-500">{member.role}</p>
                       </div>
-                      <motion.div
-                        className="opacity-0 group-hover:opacity-100 transition-opacity"
-                        initial={{ scale: 0.8 }}
-                        whileHover={{ scale: 1.1 }}
-                      >
-                        <Badge variant="outline" className="bg-pink-50 text-pink-500 border-pink-200">
+                      <div className="space-y-1 text-center">
+                        <h3 className="font-semibold text-xs sm:text-sm md:text-base text-pink-500">{member.name}</h3>
+                        <p className="text-xs text-gray-500">{member.role}</p>
+                      </div>
+                      <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Badge variant="outline" className="bg-pink-50 text-pink-500 border-pink-200 text-xs">
                           <HeartIcon className="h-3 w-3 mr-1" /> Kawaii
                         </Badge>
-                      </motion.div>
+                      </div>
                     </motion.div>
                   ))}
                 </div>
 
                 {/* Phân trang */}
-                <motion.div
-                  className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[url('')] bg-cover bg-fixed bg-center relative flex justify-center items-center gap-2"
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.3 }}
-                >
+                <div className="w-full py-8 flex justify-center items-center gap-2">
                   <Button
                     variant="outline"
                     size="icon"
@@ -577,23 +553,19 @@ export default function Home() {
                   >
                     <ChevronRightIcon className="h-4 w-4" />
                   </Button>
-                </motion.div>
+                </div>
               </div>
-            </motion.section>
+            </section>
 
             {/* Hoạt động */}
-            <motion.section
-              id="hoat-dong"
-              className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={fadeIn}
-            >
+            <section id="hoat-dong" className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]">
               <div className="container px-4 md:px-6">
                 <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
                   className="flex flex-col items-center justify-center space-y-4 text-center"
-                  variants={slideUp}
                 >
                   <div className="space-y-2">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500">
@@ -627,20 +599,19 @@ export default function Home() {
                   ].map((event, index) => (
                     <motion.div
                       key={index}
-                      initial={{ y: 50, opacity: 0 }}
+                      className="transform transition-transform duration-300 hover:-translate-y-2"
+                      initial={{ y: 20, opacity: 0 }}
                       whileInView={{ y: 0, opacity: 1 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: index * 0.1 }}
-                      whileHover={{ y: -10 }}
+                      transition={{ duration: 0.4, delay: index * 0.1 }}
                     >
                       <Card className="overflow-hidden group border-pink-100 hover:border-pink-200 transition-colors h-full">
                         <div className="relative">
-                          <motion.img
+                          <img
                             src={event.image || "/placeholder.svg"}
                             alt={event.title}
                             className="w-full h-48 object-cover"
-                            whileHover={{ scale: 1.05 }}
-                            transition={{ duration: 0.3 }}
+                            loading="lazy"
                           />
                           <div className="absolute top-2 right-2">
                             <Badge className="bg-white/80 text-pink-500 hover:bg-white">{event.date}</Badge>
@@ -664,21 +635,17 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-            </motion.section>
+            </section>
 
-            {/* FAQ & Đăng ký */}
-            <motion.section
-              id="lien-he"
-              className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={fadeIn}
-            >
+            {/* Sinh nhật thành viên */}
+            <section id="lien-he" className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]">
               <div className="container px-4 md:px-6 relative">
                 <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
                   className="flex flex-col items-center justify-center space-y-4 text-center"
-                  variants={slideUp}
                 >
                   <div className="space-y-2">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500">
@@ -693,16 +660,11 @@ export default function Home() {
                 {/* Component lịch sinh nhật */}
                 <BirthdayCalendar />
               </div>
-            </motion.section>
+            </section>
           </main>
 
           {/* Footer */}
-          <motion.footer
-            className="w-full border-t py-6 bg-white"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-          >
+          <footer className="w-full border-t py-6 bg-white">
             <div className="container flex flex-col items-center justify-center gap-4 md:flex-row md:justify-between">
               <p className="text-center text-sm leading-loose text-gray-500 md:text-left">
                 © 2025 Create by .{" "}
@@ -742,10 +704,9 @@ export default function Home() {
                     label: "Twitter",
                   },
                 ].map((social, index) => (
-                  <motion.div
+                  <div
                     key={index}
-                    whileHover={{ y: -3, scale: 1.2 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                    className="transform transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
                   >
                     <Link href={social.href} className="text-pink-400 hover:text-pink-600 transition-colors">
                       <svg
@@ -764,15 +725,48 @@ export default function Home() {
                       </svg>
                       <span className="sr-only">{social.label}</span>
                     </Link>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
-          </motion.footer>
+          </footer>
         </>
       )}
-      
+      {/* Cánh hoa rơi - hiển thị trên cả mobile và desktop */}
+      {!isLoading && (
+        <div className="fixed inset-0 pointer-events-none z-50">
+          <div className="absolute top-0 left-0 w-full h-full overflow-hidden">
+            {petalConfigs.map((config, index) => (
+              <img
+                key={index}
+                src="/petal.png"
+                className="absolute w-6 h-6"
+                style={{
+                  top: "-10%",
+                  left: config.left,
+                  opacity: 0.5,
+                  transform: `scale(${config.scale}) rotate(${config.rotate}deg)`,
+                  animation: `fall ${config.duration}s linear ${config.delay}s infinite`,
+                  transformOrigin: "center",
+                }}
+                alt=""
+                loading="lazy"
+              />
+            ))}
+          </div>
+        </div>
       )}
+      <style jsx global>{`
+        @keyframes fall {
+          0% {
+            transform: translateY(-10%) rotate(0deg);
+          }
+          100% {
+            transform: translateY(100vh) rotate(360deg);
+            opacity: 0;
+          }
+        }
+      `}</style>
     </div>
   )
 }
