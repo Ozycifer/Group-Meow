@@ -47,9 +47,9 @@ export default function Home() {
     {
       name: "Nguyễn Hải",
       role: "Bố của vô hại",
-      avatar: "VH",
+      avatar: "NH",
       color: "bg-purple-200",
-      imageUrl: "/Hải.png",
+      imageUrl: "/NH.webp",
     },
     {
       name: "Hoàng Du",
