@@ -191,7 +191,7 @@ export default function Home() {
     { name: "Giới thiệu", id: "gioi-thieu" },
     { name: "Thành viên", id: "thanh-vien" },
     { name: "Hoạt động", id: "hoat-dong" },
-    { name: "Liên hệ", id: "lien-he" },
+    { name: "Lịch", id: "lien-he" },
   ]
 
   useEffect(() => {
@@ -367,15 +367,15 @@ export default function Home() {
                       className="bg-pink-500 hover:bg-pink-600 rounded-full px-8"
                       onClick={() => scrollToSection("gioi-thieu")}
                     >
-                      <StarIcon className="mr-2 h-5 w-5" /> Tìm hiểu thêm
+                      <HeartIcon className="mr-2 h-5 w-5" /> Tìm hiểu thêm
                     </Button>
                     <Button
                       variant="outline"
                       size="lg"
                       className="bg-white/80 text-pink-500 hover:bg-white hover:text-pink-600 rounded-full px-8 border-pink-200"
-                      onClick={() => scrollToSection("lien-he")}
+                      onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}
                     >
-                      Liên hệ
+                      Contact
                     </Button>
                   </motion.div>
                 </motion.div>
