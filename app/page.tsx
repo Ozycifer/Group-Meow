@@ -75,9 +75,9 @@ export default function Home() {
     },
     {
       name: "Hồng Phúc",
-      role: "Thành viên",
+      role: "Vợ iu Tsu",
       avatar: "HP",
-      color: "bg-red-200",
+      color: "bg-green-300",
       imageUrl: "/HP.webp",
     },
     {
