@@ -771,39 +771,7 @@ export default function Home() {
           </motion.footer>
         </>
       )}
-      {!isLoading && (
-        <div className="fixed inset-0 pointer-events-none z-50">
-          <div className="absolute top-0 left-0 w-full h-full overflow-hidden">
-            {Array.from({ length: 50 }).map((_, index) => (
-              <motion.img
-                key={index}
-                src="/petal.png" // Link ảnh cánh hoa
-                className="absolute w-6 h-6"
-                initial={{
-                  top: "-10%",
-                  left: `${Math.random() * 100}%`,
-                  opacity: Math.random() * 0.5 + 0.3, // Giảm độ mờ ban đầu (30% - 80%)
-                  scale: Math.random() * 0.5 + 0.8, // Cánh hoa to hơn chút
-                  rotate: Math.random() * 360,
-                }}
-                animate={{
-                  top: "100%",
-                  opacity: 0,
-                  rotate: Math.random() * 360 + 180,
-                }}
-                transition={{
-                  duration: Math.random() * 8 + 6, // Tăng thời gian rơi (4 - 10s)
-                  delay: Math.random() * 5, // Giữ hiệu ứng rơi ngẫu nhiên
-                  ease: "easeOut",
-                  repeat: Number.POSITIVE_INFINITY,
-                }}
-                style={{
-                  transformOrigin: "center",
-                }}
-              />
-            ))}
-          </div>
-        </div>
+      
       )}
     </div>
   )
