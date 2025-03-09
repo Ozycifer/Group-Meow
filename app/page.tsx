@@ -78,7 +78,7 @@ export default function Home() {
       role: "Thành viên",
       avatar: "HP",
       color: "bg-red-200",
-      imageUrl: "/placeholder.svg?height=96&width=96&text=👹",
+      imageUrl: "/HP.webp",
     },
     {
       name: "Khôi Nguyên",
