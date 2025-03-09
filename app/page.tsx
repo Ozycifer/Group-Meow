@@ -34,7 +34,7 @@ export default function Home() {
       role: "Leader",
       avatar: "BB",
       color: "bg-pink-200",
-      imageUrl: "/zxc.webp",
+      imageUrl: "12.jpg",
     },
     {
       name: "Kiều Anh",
@@ -51,72 +51,72 @@ export default function Home() {
       imageUrl: "/Hải.png",
     },
     {
-      name: "Hoàng Du",
+      name: "Inugami Korone",
       role: "Thành viên",
-      avatar: "HD",
+      avatar: "IK",
       color: "bg-yellow-200",
-      imageUrl: "/HD.webp",
+      imageUrl: "/placeholder.svg?height=96&width=96&text=🐶",
     },
     {
-      name: "Hoàng Minh",
+      name: "Nekomata Okayu",
       role: "Thành viên",
-      avatar: "HM",
+      avatar: "NO",
       color: "bg-gray-200",
-      imageUrl: "/HM.webp",
+      imageUrl: "/placeholder.svg?height=96&width=96&text=🐱",
     },
     {
-      name: "Tịnh Hương",
+      name: "Shirakami Fubuki",
       role: "Thành viên",
-      avatar: "TH",
+      avatar: "SF",
       color: "bg-white",
       imageUrl: "/placeholder.svg?height=96&width=96&text=🦊",
     },
     {
-      name: "Khôi Nguyên",
+      name: "Nakiri Ayame",
       role: "Thành viên",
-      avatar: "KN",
+      avatar: "NA",
       color: "bg-red-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=👹",
     },
     {
-      name: "Hồng Phúc",
+      name: "Ookami Mio",
       role: "Thành viên",
-      avatar: "HP",
+      avatar: "OM",
       color: "bg-orange-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=🐺",
     },
     {
-      name: "Phát Trương",
+      name: "Tokino Sora",
       role: "Thành viên",
-      avatar: "PT",
+      avatar: "TS",
       color: "bg-indigo-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=☀️",
     },
     {
-      name: "Vân Khánh",
+      name: "Hoshimachi Suisei",
       role: "Thành viên",
-      avatar: "VK",
+      avatar: "HS",
       color: "bg-cyan-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=💫",
     },
     {
-      name: "Aki",
+      name: "Amane Kanata",
       role: "Thành viên",
-      avatar: "AKi",
+      avatar: "AK",
       color: "bg-sky-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=👼",
     },
     {
-      name: "Lâm Nguyễn",
+      name: "Kiryu Coco",
       role: "Thành viên",
-      avatar: "LN",
+      avatar: "KC",
       color: "bg-orange-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=🐉",
     },
     {
-      name: "Cẩm Tiên",
+      name: "Tsunomaki Watame",
       role: "Thành viên",
-      avatar: "CT",
+      avatar: "TW",
       color: "bg-yellow-100",
       imageUrl: "/placeholder.svg?height=96&width=96&text=🐑",
     },
@@ -189,7 +189,7 @@ export default function Home() {
     { name: "Giới thiệu", id: "gioi-thieu" },
     { name: "Thành viên", id: "thanh-vien" },
     { name: "Hoạt động", id: "hoat-dong" },
-    { name: "Lịch", id: "lien-he" },
+    { name: "Liên hệ", id: "lien-he" },
   ]
 
   useEffect(() => {
@@ -234,7 +234,7 @@ export default function Home() {
               <div className="absolute inset-2 rounded-full border-4 border-t-transparent border-r-purple-400 border-b-transparent border-l-transparent animate-spin animation-delay-150"></div>
               <div className="absolute inset-4 rounded-full border-4 border-t-transparent border-r-transparent border-b-pink-300 border-l-transparent animate-spin animation-delay-300"></div>
               <div className="absolute inset-0 flex items-center justify-center">
-                <Image src="/12.webp" alt="Logo" width={32} height={32} className="rounded-full" />
+                <Image src="/12.jpg" alt="Logo" width={32} height={32} className="rounded-full" />
               </div>
             </div>
             <h2 className="text-2xl font-bold text-pink-500 animate-pulse">Loading Meow...</h2>
@@ -256,7 +256,7 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="font-bold text-xl text-pink-500 flex items-center gap-2"
               >
-                <Image src="/8276704.webp" alt="Logo" width={70} height={70} className="rounded-full" />
+                <Image src="/8276704.jpg" alt="Logo" width={70} height={70} className="rounded-full" />
                 <span className="font-comic">Meow</span>
               </motion.div>
 
@@ -331,7 +331,7 @@ export default function Home() {
               initial="hidden"
               animate="visible"
               variants={fadeIn}
-              className="w-full py-12 md:py-24 lg:py-32 bg-[url('/8276765.webp')] bg-cover bg-center relative" // Using Option 1 here.  You can change this line to use Option 2 or 3.
+              className="w-full py-12 md:py-24 lg:py-32 bg-[url('/8276765.jpg')] bg-cover bg-center relative" // Using Option 1 here.  You can change this line to use Option 2 or 3.
             >
               <div className="absolute inset-0 bg-pink-500/30 backdrop-blur-[2px]"></div>
               <div className="container px-4 md:px-6 relative">
@@ -465,7 +465,7 @@ export default function Home() {
                     <img
                       alt="Hình ảnh nhóm anime"
                       className="aspect-video object-cover rounded-xl shadow-lg"
-                      src="/animeow.webp"
+                      src="/animeow.jpg"
                     />
                   </motion.div>
                 </div>
@@ -489,15 +489,15 @@ export default function Home() {
                   <div className="space-y-2">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500">Thành viên nhóm</h2>
                     <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                       Gặp gỡ các thành viên khó tính(Mỗi Bảo Bảo là dễ thương)!
+                      Lorem isprum.
                     </p>
                   </div>
                 </motion.div>
-                <div className="mx-auto grid max-w-6xl gap-8 py-12 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                <div className="mx-auto grid max-w-6xl gap-4 sm:gap-6 lg:gap-8 py-12 grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                   {currentMembers.map((member, index) => (
                     <motion.div
                       key={index}
-                      className="group flex flex-col items-center space-y-4 rounded-xl bg-white p-4 shadow-md transition-all hover:shadow-lg hover:-translate-y-1"
+                      className="group flex flex-col items-center space-y-2 sm:space-y-4 rounded-xl bg-white p-3 sm:p-4 shadow-md transition-all hover:shadow-lg hover:-translate-y-1"
                       initial={{ y: 50, opacity: 0 }}
                       whileInView={{ y: 0, opacity: 1 }}
                       viewport={{ once: true }}
@@ -506,7 +506,7 @@ export default function Home() {
                     >
                       <motion.div
                         key={index}
-                        className={`relative h-32 w-32 overflow-hidden rounded-full ${member.color} p-1`}
+                        className={`relative h-24 w-24 md:h-28 md:w-28 lg:h-32 lg:w-32 overflow-hidden rounded-full ${member.color} p-1`}
                         whileHover={{ scale: 1.1 }}
                         transition={{ type: "spring", stiffness: 400, damping: 10 }}
                       >
@@ -520,8 +520,8 @@ export default function Home() {
                         <div className="absolute inset-0 rounded-full bg-pink-500/0 group-hover:bg-pink-500/10 transition-colors"></div>
                       </motion.div>
                       <div className="space-y-1 text-center">
-                        <h3 className="font-semibold text-pink-500">{member.name}</h3>
-                        <p className="text-sm text-gray-500">{member.role}</p>
+                        <h3 className="font-semibold text-sm sm:text-base text-pink-500">{member.name}</h3>
+                        <p className="text-xs sm:text-sm text-gray-500">{member.role}</p>
                       </div>
                       <motion.div
                         className="opacity-0 group-hover:opacity-100 transition-opacity"
@@ -610,19 +610,19 @@ export default function Home() {
                       title: "Netflix and chill",
                       date: "00/00/0000",
                       desc: "Netflix thì ít chill thì nhiều.",
-                      image: "/12.webp",
+                      image: "/12.jpg",
                     },
                     {
-                      title: "Anniversary",
-                      date: "11/08/????",
-                      desc: "Năm thì có, năm thì không.",
-                      image: "/12.webp",
+                      title: "từ từ update",
+                      date: "00/00/0000",
+                      desc: "từ từ update.",
+                      image: "/12.jpg",
                     },
                     {
-                      title: "Wibu",
-                      date: "01/01 - 31/12",
-                      desc: "Hoạt động thường niên .",
-                      image: "/12.webp",
+                      title: "từ từ update",
+                      date: "00/00/0000",
+                      desc: "từ từ update.",
+                      image: "/12.jpg",
                     },
                   ].map((event, index) => (
                     <motion.div
@@ -656,7 +656,7 @@ export default function Home() {
                             size="sm"
                             className="border-pink-200 text-pink-500 hover:bg-pink-50"
                           >
-                            <HeartIcon className="mr-2 h-4 w-4" /> Để cho đẹp chứ không có tác dụng
+                            <HeartIcon className="mr-2 h-4 w-4" /> không có gì để xem
                           </Button>
                         </CardFooter>
                       </Card>
@@ -685,7 +685,7 @@ export default function Home() {
                       Sinh nhật thành viên
                     </h2>
                     <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                      Xem được lịch thôi hẹn phần chúc vào ver 1.xx!
+                      Cùng nhau chúc mừng sinh nhật và tạo những kỷ niệm đáng nhớ!
                     </p>
                   </div>
                 </motion.div>
@@ -777,7 +777,7 @@ export default function Home() {
             {Array.from({ length: 50 }).map((_, index) => (
               <motion.img
                 key={index}
-                src="/petal.webp" // Link ảnh cánh hoa
+                src="/petal.png" // Link ảnh cánh hoa
                 className="absolute w-6 h-6"
                 initial={{
                   top: "-10%",
