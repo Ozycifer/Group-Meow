@@ -92,7 +92,7 @@ export default function Home() {
       role: "Thành viên",
       avatar: "PT",
       color: "bg-indigo-200",
-      imageUrl: "/placeholder.svg?height=96&width=96&text=☀️",
+      imageUrl: "/PT.png",
     },
     {
       name: "Vân Khánh",
