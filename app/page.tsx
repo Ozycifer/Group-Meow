@@ -42,11 +42,11 @@ export default function Home() {
       role: "Vô hại",
       avatar: "KA",
       color: "bg-blue-200",
-      imageUrl: "/KAnh.png",
+      imageUrl: "/KA.webp",
     },
     {
       name: "Nguyễn Hải",
-      role: "Bố của vô hại",
+      role: "Thay tôm chăm sóc cô ấy",
       avatar: "NH",
       color: "bg-purple-200",
       imageUrl: "/NH.webp",
