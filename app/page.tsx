@@ -34,7 +34,8 @@ export default function Home() {
       role: "Leader",
       avatar: "BB",
       color: "bg-pink-200",
-      imageUrl: "12.jpg",
+      imageUrl: "zxc.webp",
+      
     },
     {
       name: "Kiều Anh",
@@ -44,7 +45,7 @@ export default function Home() {
       imageUrl: "/KAnh.png",
     },
     {
-      name: "Văn Hải",
+      name: "Nguyễn Hải",
       role: "Bố của vô hại",
       avatar: "VH",
       color: "bg-purple-200",
@@ -63,6 +64,7 @@ export default function Home() {
       avatar: "HM",
       color: "bg-gray-200",
       imageUrl: "/HM.webp",
+      objectFit: "cover"
     },
     {
       name: "Tịnh Hương",
