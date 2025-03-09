@@ -33,7 +33,7 @@ export default function Home() {
       name: "Bảo Bảo",
       role: "Leader",
       avatar: "BB",
-      color: "bg-pink-200",
+      color: "bg-gray-400",
       imageUrl: "zxc.webp",
       
     },
