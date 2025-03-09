@@ -480,7 +480,7 @@ export default function Home() {
                   <div className="space-y-2">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500">Thành viên nhóm</h2>
                     <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                      Lorem isprum.
+                      Gặp gỡ các thành viên khó tính(mỗi Bảo Bảo là dễ thương!).
                     </p>
                   </div>
                 </motion.div>
