@@ -48,7 +48,7 @@ export default function Home() {
       name: "Nguyễn Hải",
       role: "Thay tôm chăm sóc cô ấy",
       avatar: "NH",
-      color: "bg-purple-200",
+      color: "bg-blue-400",
       imageUrl: "/NH.webp",
     },
     {
