@@ -46,7 +46,7 @@ export default function Home() {
       imageUrl: "/NH.webp",
     },
     {
-      name: "Hoàng Du",
+      name: "Túc Duyên",
       role: "Thành viên",
       avatar: "HD",
       color: "bg-blue-200",
