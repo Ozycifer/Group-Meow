@@ -46,11 +46,11 @@ const memberBirthdays = [
     imageUrl: "/HM.webp",
   },
   {
-    name: "Shirakami Fubuki",
-    date: "14/2",
-    avatar: "SF",
+    name: "Tịnh Hương",
+    date: "4/7",
+    avatar: "TH",
     color: "bg-white",
-    imageUrl: "/placeholder.svg?height=96&width=96&text=🦊",
+    imageUrl: "/TH.webp",
   },
   {
     name: "Demo",
