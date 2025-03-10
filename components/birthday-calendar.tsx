@@ -324,8 +324,8 @@ export default function BirthdayCalendar() {
         </div>
 
         {/* Lịch */}
-        <div className="grid grid-cols-7 gap-2 mb-6 text-center rounded-lg p-4 shadow-sm border border-pink-100 bg-[url('/hi.jpg')] bg-cover bg-center bg-opacity-20 relative">
-          <div className="absolute inset-0 bg-white/80 backdrop-blur-[1px] rounded-lg"></div>
+        <div className="grid grid-cols-7 gap-2 mb-6 text-center rounded-lg p-4 shadow-sm border border-pink-100 bg-[url('/hi.jpg')] bg-cover bg-center relative">
+          <div className="absolute inset-0 bg-white/20 backdrop-blur-[1px] rounded-lg"></div>
           <div className="relative z-10 col-span-7 grid grid-cols-7">
             {/* Tên các ngày trong tuần */}
             {["CN", "T2", "T3", "T4", "T5", "T6", "T7"].map((day, i) => (

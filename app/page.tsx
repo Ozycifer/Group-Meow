@@ -30,20 +30,14 @@ export default function Home() {
   // Danh sách thành viên mẫu
   const allMembers = [
     {
-      name: "Bảo Bảo",
-      role: "Leader",
-      avatar: "BB",
-      color: "bg-gray-400",
-      imageUrl: "zxc.webp",
+      name: "Kiều Anh",
+      role: "Chủ nhà",
+      avatar: "KA",
+      color: "bg-pink-400",
+      imageUrl: "KA.webp",
       
     },
-    {
-      name: "Kiều Anh",
-      role: "Chủ nhà ,đàn em leader",
-      avatar: "KA",
-      color: "bg-blue-200",
-      imageUrl: "/KA.webp",
-    },
+    
     {
       name: "Nguyễn Hải",
       role: "Thay tôi chăm sóc cô ấy",
