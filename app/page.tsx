@@ -39,7 +39,7 @@ export default function Home() {
     },
     {
       name: "Kiều Anh",
-      role: "Vô hại",
+      role: "Chủ nhà ,đàn em leader",
       avatar: "KA",
       color: "bg-blue-200",
       imageUrl: "/KA.webp",
@@ -55,7 +55,7 @@ export default function Home() {
       name: "Hoàng Du",
       role: "Thành viên",
       avatar: "HD",
-      color: "bg-yellow-200",
+      color: "bg-blue-200",
       imageUrl: "/HD.webp",
     },
     {
