@@ -10,7 +10,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Group Meow",
+  title: "Meow",
   description: "Website của Meow",
   generator: "v0.dev",
   icons: {
