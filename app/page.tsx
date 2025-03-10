@@ -102,9 +102,9 @@ export default function Home() {
       imageUrl: "/placeholder.svg?height=96&width=96&text=💫",
     },
     {
-      name: "Amane Kanata",
+      name: "Lâm Nguyễn",
       role: "Thành viên",
-      avatar: "AK",
+      avatar: "LN",
       color: "bg-sky-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=👼",
     },
