@@ -137,6 +137,14 @@ export default function Home() {
       color: "bg-blue-100",
       imageUrl: "/placeholder.svg?height=96&width=96&text=❄️",
     },
+    {
+      name: "Bảo Bảo",
+      role: "Thành viên",
+      avatar: "BB",
+      color: "bg-gray-500",
+      imageUrl: "/zxc.webp",
+    },
+
   ]
 
   // Tính toán phân trang
