@@ -589,15 +589,15 @@ export default function Home() {
                       image: "/12.jpg",
                     },
                     {
-                      title: "từ từ update",
-                      date: "00/00/0000",
-                      desc: "từ từ update.",
+                      title: "Anniversary",
+                      date: "11/8",
+                      desc: "Năm thì có, năm thì không.",
                       image: "/12.jpg",
                     },
                     {
-                      title: "từ từ update",
-                      date: "00/00/0000",
-                      desc: "từ từ update.",
+                      title: "Wibu ",
+                      date: "1/1 - 31/12",
+                      desc: "Hoạt động thường niên.",
                       image: "/12.jpg",
                     },
                   ].map((event, index) => (
