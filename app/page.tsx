@@ -71,7 +71,7 @@ export default function Home() {
       role: "Thành viên",
       avatar: "TH",
       color: "bg-white",
-      imageUrl: "/TH.webp",
+      imageUrl: "/TH1.webp",
     },
     {
       name: "Hồng Phúc",

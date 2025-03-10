@@ -50,7 +50,7 @@ const memberBirthdays = [
     date: "4/7",
     avatar: "TH",
     color: "bg-white",
-    imageUrl: "/TH.webp",
+    imageUrl: "/TH1.webp",
   },
   {
     name: "Demo",
