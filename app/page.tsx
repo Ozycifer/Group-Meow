@@ -78,7 +78,7 @@ export default function Home() {
       role: "Thành viên",
       avatar: "KN",
       color: "bg-orange-200",
-      imageUrl: "/placeholder.svg?height=96&width=96&text=🐺",
+      imageUrl: "/KN.png",
     },
     {
       name: "Phát Trương",
