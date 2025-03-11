@@ -7,6 +7,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { motion } from "framer-motion"
 import Image from "next/image"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { MemoriesGallery } from "./memories-gallery"
 
 // Danh sách sinh nhật của tất cả thành viên
 const memberBirthdays = [
@@ -158,6 +160,9 @@ export default function BirthdayCalendar() {
   // State để lưu trữ thông tin về sinh nhật gần nhất
   const [nextBirthday, setNextBirthday] = useState(null)
   const [daysUntilNextBirthday, setDaysUntilNextBirthday] = useState(0)
+
+  // State để quản lý trạng thái mở/đóng của dialog
+  const [showMemoriesDialog, setShowMemoriesDialog] = useState(false)
 
   // Cập nhật thông tin lịch khi tháng hoặc năm thay đổi
   useEffect(() => {
@@ -326,8 +331,8 @@ export default function BirthdayCalendar() {
         </div>
 
         {/* Lịch */}
-        <div className="grid grid-cols-7 gap-2 mb-6 text-center rounded-lg p-4 shadow-sm border border-pink-100 bg-[url('/nen.jpg')] bg-cover bg-center bg-opacity-20 relative">
-          <div className="absolute inset-0 bg-white/20 dark:bg-gray-800/80 backdrop-blur-[1px] rounded-lg"></div>
+        <div className="grid grid-cols-7 gap-2 mb-6 text-center rounded-lg p-4 shadow-sm border border-pink-100 bg-[url('/hi.jpg')] bg-cover bg-center bg-opacity-20 relative">
+          <div className="absolute inset-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-[1px] rounded-lg"></div>
           <div className="relative z-10 col-span-7 grid grid-cols-7">
             {/* Tên các ngày trong tuần */}
             {["CN", "T2", "T3", "T4", "T5", "T6", "T7"].map((day, i) => (
@@ -508,41 +513,79 @@ export default function BirthdayCalendar() {
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
           </svg>
-          Kỷ niệm sinh nhật
+          Kỷ niệm 
         </h4>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            "/12.webp",
-            "/placeholder.svg?height=150&width=150&text=🎁",
-            "/placeholder.svg?height=150&width=150&text=🍰",
-            "/placeholder.svg?height=150&width=150&text=🎊",
-          ].map((src, index) => (
-            <div
-              key={index}
-              className="relative rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow transform hover:-translate-y-1"
-            >
-              <Image
-                src={src || "/placeholder.svg"}
-                alt={`Kỷ niệm sinh nhật ${index + 1}`}
-                width={150}
-                height={150}
-                className="w-full h-auto object-cover aspect-square"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity flex items-end">
-                <p className="text-white text-sm p-2">Sinh nhật Bảo Bảo 2024</p>
-              </div>
-            </div>
-          ))}
+            { src: "/12.webp", title: "Loading...", date: "16/02/2024" },
+            { src: "/KAnh.png", title: "Loading...", date: "29/11/2023" },
+            { src: "/Hải.png", title: "Loading...", date: "23/10/2023" },
+            { src: "/HD.webp", title: "Loading...", date: "26/08/2023" },
+            { src: "/HM.webp", title: "Hoàng Minh & bánh kem", date: "26/09/2023" },
+            { src: "/zxc.webp", title: "Bữa tiệc bất ngờ", date: "14/02/2024" },
+            { src: "/TH1.webp", title: "Kỷ niệm đáng nhớ", date: "10/05/2023" },
+            { src: "/PT.png", title: "Offline party", date: "18/06/2023" },
+          ]
+            .slice(0, 4)
+            .map((item, index) => (
+              <motion.div
+                key={index}
+                className="relative rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow transform hover:-translate-y-1"
+                whileHover={{ y: -5, scale: 1.03 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Image
+                  src={item.src || "/placeholder.svg"}
+                  alt={item.title}
+                  width={150}
+                  height={150}
+                  className="w-full h-auto object-cover aspect-square"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 hover:opacity-100 transition-opacity flex flex-col justify-end">
+                  <p className="text-white text-sm font-medium px-3 pt-2">{item.title}</p>
+                  <p className="text-white/80 text-xs px-3 pb-3">{item.date}</p>
+                </div>
+              </motion.div>
+            ))}
         </div>
 
-        <div className="mt-4 text-center">
-          <Button variant="outline" size="sm" className="text-pink-500 border-pink-200">
-            Xem thêm kỷ niệm
+        <div className="mt-6 text-center">
+          <Button
+            variant="outline"
+            size="sm"
+            className="text-pink-500 border-pink-200 hover:bg-pink-50 dark:hover:bg-pink-900/20 transition-all"
+            onClick={() => setShowMemoriesDialog(true)}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-4 w-4 mr-2"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M21 11v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8" />
+              <path d="M16 3h5v5" />
+              <path d="M21 3l-9 9" />
+            </svg>
+            Xem tất cả kỷ niệm
           </Button>
         </div>
       </motion.div>
+
+      {/* Dialog hiển thị tất cả kỷ niệm */}
+      <Dialog open={showMemoriesDialog} onOpenChange={setShowMemoriesDialog}>
+        <DialogContent className="sm:max-w-[900px] max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-pink-500">Tất cả kỷ niệm sinh nhật</DialogTitle>
+          </DialogHeader>
+          <MemoriesGallery />
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
