@@ -46,11 +46,11 @@ const memberBirthdays = [
     imageUrl: "/HM.webp",
   },
   {
-    name: "Tịnh Hương",
-    date: "4/7",
-    avatar: "TH",
+    name: "Shirakami Fubuki",
+    date: "14/2",
+    avatar: "SF",
     color: "bg-white",
-    imageUrl: "/TH1.webp",
+    imageUrl: "/placeholder.svg?height=96&width=96&text=🦊",
   },
   {
     name: "Demo",
@@ -271,7 +271,7 @@ export default function BirthdayCalendar() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <div className="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-100 max-w-3xl mx-auto">
+          <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-100 dark:border-gray-700 max-w-3xl mx-auto">
             <div className="flex flex-col md:flex-row items-center gap-6">
               <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0">
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-pink-300 to-purple-300 animate-pulse"></div>
@@ -287,15 +287,17 @@ export default function BirthdayCalendar() {
                 </div>
               </div>
               <div className="text-center md:text-left">
-                <div className="text-sm text-pink-500 font-medium">Sinh nhật tiếp theo</div>
-                <h3 className="text-2xl font-bold text-pink-600 mb-2">{nextBirthday.name}</h3>
+                <div className="text-sm text-pink-500 dark:text-pink-300 font-medium">Sinh nhật tiếp theo</div>
+                <h3 className="text-2xl font-bold text-pink-600 dark:text-pink-400 mb-2">{nextBirthday.name}</h3>
                 <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-3">
                   <Badge className="bg-pink-100 text-pink-500 hover:bg-pink-200">{nextBirthday.date}</Badge>
                   <Badge className="bg-purple-100 text-purple-500 hover:bg-purple-200">
                     {daysUntilNextBirthday === 0 ? "Hôm nay" : `Còn ${daysUntilNextBirthday} ngày`}
                   </Badge>
                 </div>
-                <p className="text-gray-600">Hãy chuẩn bị quà và lời chúc cho ngày đặc biệt này nhé!</p>
+                <p className="text-gray-600 dark:text-gray-300">
+                  Hãy chuẩn bị quà và lời chúc cho ngày đặc biệt này nhé!
+                </p>
               </div>
             </div>
           </div>
@@ -304,7 +306,7 @@ export default function BirthdayCalendar() {
 
       {/* Lịch sinh nhật */}
       <motion.div
-        className="bg-white/90 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-100"
+        className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-100 dark:border-gray-700"
         initial={{ y: 20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true }}
@@ -315,7 +317,7 @@ export default function BirthdayCalendar() {
           <Button variant="outline" size="sm" className="border-pink-200 text-pink-500" onClick={goToPreviousMonth}>
             <ChevronLeftIcon className="h-4 w-4 mr-1" /> Tháng trước
           </Button>
-          <h3 className="text-xl font-bold text-pink-500">
+          <h3 className="text-xl font-bold text-pink-500 dark:text-pink-300">
             {monthNames[currentMonth]}, {currentYear}
           </h3>
           <Button variant="outline" size="sm" className="border-pink-200 text-pink-500" onClick={goToNextMonth}>
@@ -324,8 +326,8 @@ export default function BirthdayCalendar() {
         </div>
 
         {/* Lịch */}
-        <div className="grid grid-cols-7 gap-2 mb-6 text-center rounded-lg p-4 shadow-sm border border-pink-100 bg-[url('/hi.jpg')] bg-cover bg-center relative">
-          <div className="absolute inset-0 bg-white/20 backdrop-blur-[1px] rounded-lg"></div>
+        <div className="grid grid-cols-7 gap-2 mb-6 text-center rounded-lg p-4 shadow-sm border border-pink-100 bg-[url('/hi.jpg')] bg-cover bg-center bg-opacity-20 relative">
+          <div className="absolute inset-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-[1px] rounded-lg"></div>
           <div className="relative z-10 col-span-7 grid grid-cols-7">
             {/* Tên các ngày trong tuần */}
             {["CN", "T2", "T3", "T4", "T5", "T6", "T7"].map((day, i) => (
@@ -486,7 +488,7 @@ export default function BirthdayCalendar() {
 
       {/* Kỷ niệm sinh nhật */}
       <motion.div
-        className="mt-8 bg-white/90 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-100"
+        className="mt-8 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-100 dark:border-gray-700"
         initial={{ y: 20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true }}

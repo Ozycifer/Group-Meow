@@ -12,7 +12,6 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   HeartIcon,
-  StarIcon,
   MenuIcon,
   ShoppingCart,
 } from "lucide-react"
@@ -20,6 +19,7 @@ import { Badge } from "@/components/ui/badge"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { motion } from "framer-motion"
 import BirthdayCalendar from "@/components/birthday-calendar"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 export default function Home() {
   const [currentPage, setCurrentPage] = useState(1)
@@ -35,9 +35,8 @@ export default function Home() {
       avatar: "KA",
       color: "bg-pink-400",
       imageUrl: "KA.webp",
-      
     },
-    
+
     {
       name: "Nguyễn Hải",
       role: "Thay tôi chăm sóc cô ấy",
@@ -58,7 +57,7 @@ export default function Home() {
       avatar: "HM",
       color: "bg-gray-200",
       imageUrl: "/HM.webp",
-      objectFit: "cover"
+      objectFit: "cover",
     },
     {
       name: "Tịnh Hương",
@@ -144,7 +143,6 @@ export default function Home() {
       color: "bg-gray-500",
       imageUrl: "/zxc.webp",
     },
-
   ]
 
   // Tính toán phân trang
@@ -238,10 +236,10 @@ export default function Home() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-yellow-50 to-orange-50">
+    <div className="flex flex-col min-h-screen bg-gradient-to-b from-yellow-50 to-orange-50 dark:from-gray-900 dark:to-gray-800">
       {/* Loading Screen */}
       {isLoading ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-r from-pink-100 to-purple-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-r from-pink-100 to-purple-100 dark:from-gray-900 dark:to-gray-800">
           <div className="text-center">
             <div className="relative w-24 h-24 mx-auto mb-4">
               <div className="absolute inset-0 rounded-full border-4 border-t-pink-500 border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
@@ -262,8 +260,8 @@ export default function Home() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.4 }}
             className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
-              isScrolled ? "bg-white/95 shadow-sm" : "bg-white/80"
-            } backdrop-blur supports-[backdrop-filter]:bg-white/60`}
+              isScrolled ? "bg-white/95 dark:bg-gray-900/95 shadow-sm" : "bg-white/80 dark:bg-gray-900/80"
+            } backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-gray-900/60`}
           >
             <div className="container flex h-16 items-center justify-between">
               <motion.div
@@ -288,7 +286,7 @@ export default function Home() {
                     key={item.id}
                     variants={fadeIn}
                     onClick={() => scrollToSection(item.id)}
-                    className="text-pink-400 hover:text-pink-600 transition-colors font-medium cursor-pointer"
+                    className="text-pink-400 hover:text-pink-600 transition-colors font-medium cursor-pointer dark:text-pink-300 dark:hover:text-pink-400"
                   >
                     {item.name}
                   </motion.button>
@@ -299,11 +297,11 @@ export default function Home() {
               <div className="flex md:hidden">
                 <Sheet>
                   <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon" className="text-pink-500">
+                    <Button variant="ghost" size="icon" className="text-pink-500 dark:text-pink-300">
                       <MenuIcon className="h-6 w-6" />
                     </Button>
                   </SheetTrigger>
-                  <SheetContent side="right" className="w-[250px] sm:w-[300px] bg-white">
+                  <SheetContent side="right" className="w-[250px] sm:w-[300px] bg-white dark:bg-gray-900">
                     <nav className="flex flex-col gap-4 mt-8">
                       {navItems.map((item) => (
                         <button
@@ -314,7 +312,7 @@ export default function Home() {
                               .querySelector('[data-state="open"]')
                               ?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))
                           }}
-                          className="text-pink-500 hover:text-pink-600 transition-colors font-medium py-2 text-left text-lg"
+                          className="text-pink-500 hover:text-pink-600 transition-colors font-medium py-2 text-left text-lg dark:text-pink-300 dark:hover:text-pink-400"
                         >
                           {item.name}
                         </button>
@@ -328,8 +326,10 @@ export default function Home() {
                 initial={{ x: 20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ duration: 0.4, delay: 0.1 }}
+                className="flex items-center gap-2"
               >
-                <Button className="bg-pink-500 hover:bg-pink-600">
+                <ThemeToggle />
+                <Button className="bg-pink-500 hover:bg-pink-600 dark:bg-pink-600 dark:hover:bg-pink-700">
                   <HeartIcon className="mr-2 h-4 w-4" /> Tham gia
                 </Button>
               </motion.div>
@@ -339,7 +339,7 @@ export default function Home() {
           <main className="flex-1">
             {/* Hero Section */}
             <section className="w-full py-12 md:py-24 lg:py-32 bg-[url('/8276765.jpg')] bg-cover bg-center relative">
-              <div className="absolute inset-0 bg-pink-500/30 backdrop-blur-[2px]"></div>
+              <div className="absolute inset-0 bg-pink-500/30 backdrop-blur-[2px] dark:bg-pink-900/50"></div>
               <div className="container px-4 md:px-6 relative">
                 <motion.div
                   initial="hidden"
@@ -348,7 +348,9 @@ export default function Home() {
                   className="flex flex-col items-center space-y-4 text-center"
                 >
                   <motion.div variants={slideUp} className="inline-block mb-4">
-                    <Badge className="px-4 py-2 text-lg bg-white text-pink-500 rounded-full">✨ Meow ✨</Badge>
+                    <Badge className="px-4 py-2 text-lg bg-white text-pink-500 rounded-full dark:bg-gray-800 dark:text-pink-300">
+                      ✨ Meow ✨
+                    </Badge>
                   </motion.div>
                   <motion.h1
                     variants={slideUp}
@@ -366,7 +368,7 @@ export default function Home() {
                   <motion.div variants={slideUp} className="flex flex-col sm:flex-row gap-4 mt-8">
                     <Button
                       size="lg"
-                      className="bg-pink-500 hover:bg-pink-600 rounded-full px-8"
+                      className="bg-pink-500 hover:bg-pink-600 rounded-full px-8 dark:bg-pink-600 dark:hover:bg-pink-700"
                       onClick={() => scrollToSection("gioi-thieu")}
                     >
                       <HeartIcon className="mr-2 h-5 w-5" /> Tìm hiểu thêm
@@ -374,7 +376,7 @@ export default function Home() {
                     <Button
                       variant="outline"
                       size="lg"
-                      className="bg-white/80 text-pink-500 hover:bg-white hover:text-pink-600 rounded-full px-8 border-pink-200"
+                      className="bg-white/80 text-pink-500 hover:bg-white hover:text-pink-600 rounded-full px-8 border-pink-200 dark:bg-gray-800/80 dark:text-pink-300 dark:hover:bg-gray-800 dark:border-pink-800"
                       onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}
                     >
                       Contact
@@ -385,7 +387,10 @@ export default function Home() {
             </section>
 
             {/* Giới thiệu */}
-            <section id="gioi-thieu" className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]">
+            <section
+              id="gioi-thieu"
+              className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE] dark:bg-gray-900"
+            >
               <div className="container px-4 md:px-6">
                 <motion.div
                   initial={{ y: 20, opacity: 0 }}
@@ -395,13 +400,13 @@ export default function Home() {
                   className="flex flex-col items-center justify-center space-y-4 text-center"
                 >
                   <div className="space-y-2">
-                    <div className="inline-block rounded-full bg-pink-100 px-4 py-1 text-sm font-medium text-pink-500">
+                    <div className="inline-block rounded-full bg-pink-100 px-4 py-1 text-sm font-medium text-pink-500 dark:bg-pink-900/50 dark:text-pink-300">
                       Về chúng tôi
                     </div>
-                    <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500">
+                    <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500 dark:text-pink-300">
                       Giới thiệu về nhóm
                     </h2>
-                    <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                    <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
                       Nơi tình bạn là tình yêu.
                     </p>
                   </div>
@@ -417,17 +422,17 @@ export default function Home() {
                     <ul className="grid gap-6">
                       {[
                         {
-                          icon: <UsersIcon className="h-6 w-6 text-pink-500" />,
+                          icon: <UsersIcon className="h-6 w-6 text-pink-500 dark:text-pink-300" />,
                           title: "Cộng đồng thân thiện (đôi khi không)",
                           desc: ".",
                         },
                         {
-                          icon: <ShoppingCart className="h-6 w-6 text-pink-500" />,
+                          icon: <ShoppingCart className="h-6 w-6 text-pink-500 dark:text-pink-300" />,
                           title: "Bảo Bảo Store",
                           desc: "Mua gì cũng bán ,miễn là có tiền.",
                         },
                         {
-                          icon: <MapPinIcon className="h-6 w-6 text-pink-500" />,
+                          icon: <MapPinIcon className="h-6 w-6 text-pink-500 dark:text-pink-300" />,
                           title: "Offline meeting 3 miền",
                           desc: "Là điều mà hiện tại và cả tương lai không bao giờ làm được.",
                         },
@@ -440,12 +445,12 @@ export default function Home() {
                           viewport={{ once: true }}
                           transition={{ duration: 0.3, delay: index * 0.1 }}
                         >
-                          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-pink-100">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-pink-100 dark:bg-pink-900/50">
                             {item.icon}
                           </div>
                           <div className="text-left">
-                            <h3 className="font-semibold text-pink-500">{item.title}</h3>
-                            <p className="text-sm text-gray-500">{item.desc}</p>
+                            <h3 className="font-semibold text-pink-500 dark:text-pink-300">{item.title}</h3>
+                            <p className="text-sm text-gray-500 dark:text-gray-400">{item.desc}</p>
                           </div>
                         </motion.div>
                       ))}
@@ -470,7 +475,10 @@ export default function Home() {
             </section>
 
             {/* Thành viên */}
-            <section id="thanh-vien" className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]">
+            <section
+              id="thanh-vien"
+              className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE] dark:bg-gray-900"
+            >
               <div className="container px-4 md:px-6">
                 <motion.div
                   initial={{ y: 20, opacity: 0 }}
@@ -480,8 +488,10 @@ export default function Home() {
                   className="flex flex-col items-center justify-center space-y-4 text-center"
                 >
                   <div className="space-y-2">
-                    <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500">Thành viên nhóm</h2>
-                    <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                    <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500 dark:text-pink-300">
+                      Thành viên nhóm
+                    </h2>
+                    <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
                       Gặp gỡ các thành viên khó tính(mỗi Bảo Bảo là dễ thương!).
                     </p>
                   </div>
@@ -490,7 +500,7 @@ export default function Home() {
                   {currentMembers.map((member, index) => (
                     <motion.div
                       key={index}
-                      className="group flex flex-col items-center space-y-2 sm:space-y-4 rounded-xl bg-white p-3 sm:p-4 shadow-md transition-all hover:shadow-lg hover:-translate-y-1"
+                      className="group flex flex-col items-center space-y-2 sm:space-y-4 rounded-xl bg-white dark:bg-gray-800 p-3 sm:p-4 shadow-md transition-all hover:shadow-lg hover:-translate-y-1"
                       initial={{ y: 20, opacity: 0 }}
                       whileInView={{ y: 0, opacity: 1 }}
                       viewport={{ once: true }}
@@ -505,16 +515,23 @@ export default function Home() {
                             alt={member.name}
                             loading="lazy"
                           />
-                          <AvatarFallback className="bg-pink-100 text-pink-500">{member.avatar}</AvatarFallback>
+                          <AvatarFallback className="bg-pink-100 text-pink-500 dark:bg-pink-900 dark:text-pink-300">
+                            {member.avatar}
+                          </AvatarFallback>
                         </Avatar>
                         <div className="absolute inset-0 rounded-full bg-pink-500/0 group-hover:bg-pink-500/10 transition-colors"></div>
                       </div>
                       <div className="space-y-1 text-center">
-                        <h3 className="font-semibold text-xs sm:text-sm md:text-base text-pink-500">{member.name}</h3>
-                        <p className="text-xs text-gray-500">{member.role}</p>
+                        <h3 className="font-semibold text-xs sm:text-sm md:text-base text-pink-500 dark:text-pink-300">
+                          {member.name}
+                        </h3>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">{member.role}</p>
                       </div>
                       <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Badge variant="outline" className="bg-pink-50 text-pink-500 border-pink-200 text-xs">
+                        <Badge
+                          variant="outline"
+                          className="bg-pink-50 text-pink-500 border-pink-200 text-xs dark:bg-pink-900/30 dark:text-pink-300 dark:border-pink-800"
+                        >
                           <HeartIcon className="h-3 w-3 mr-1" /> Kawaii
                         </Badge>
                       </div>
@@ -529,7 +546,7 @@ export default function Home() {
                     size="icon"
                     onClick={prevPage}
                     disabled={currentPage === 1}
-                    className="rounded-full border-pink-200 text-pink-500"
+                    className="rounded-full border-pink-200 text-pink-500 dark:border-pink-800 dark:text-pink-300"
                   >
                     <ChevronLeftIcon className="h-4 w-4" />
                   </Button>
@@ -541,7 +558,9 @@ export default function Home() {
                       size="sm"
                       onClick={() => paginate(i + 1)}
                       className={
-                        currentPage === i + 1 ? "bg-pink-500 hover:bg-pink-600" : "border-pink-200 text-pink-500"
+                        currentPage === i + 1
+                          ? "bg-pink-500 hover:bg-pink-600 dark:bg-pink-600 dark:hover:bg-pink-700"
+                          : "border-pink-200 text-pink-500 dark:border-pink-800 dark:text-pink-300"
                       }
                     >
                       {i + 1}
@@ -553,7 +572,7 @@ export default function Home() {
                     size="icon"
                     onClick={nextPage}
                     disabled={currentPage === totalPages}
-                    className="rounded-full border-pink-200 text-pink-500"
+                    className="rounded-full border-pink-200 text-pink-500 dark:border-pink-800 dark:text-pink-300"
                   >
                     <ChevronRightIcon className="h-4 w-4" />
                   </Button>
@@ -562,7 +581,10 @@ export default function Home() {
             </section>
 
             {/* Hoạt động */}
-            <section id="hoat-dong" className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]">
+            <section
+              id="hoat-dong"
+              className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE] dark:bg-gray-900"
+            >
               <div className="container px-4 md:px-6">
                 <motion.div
                   initial={{ y: 20, opacity: 0 }}
@@ -572,10 +594,10 @@ export default function Home() {
                   className="flex flex-col items-center justify-center space-y-4 text-center"
                 >
                   <div className="space-y-2">
-                    <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500">
+                    <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500 dark:text-pink-300">
                       Hoạt động của nhóm
                     </h2>
-                    <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                    <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
                       Nhóm này lười hoạt động làm gì.
                     </p>
                   </div>
@@ -609,7 +631,7 @@ export default function Home() {
                       viewport={{ once: true }}
                       transition={{ duration: 0.4, delay: index * 0.1 }}
                     >
-                      <Card className="overflow-hidden group border-pink-100 hover:border-pink-200 transition-colors h-full">
+                      <Card className="overflow-hidden group border-pink-100 hover:border-pink-200 transition-colors h-full dark:border-pink-800 dark:bg-gray-800">
                         <div className="relative">
                           <img
                             src={event.image || "/placeholder.svg"}
@@ -618,18 +640,20 @@ export default function Home() {
                             loading="lazy"
                           />
                           <div className="absolute top-2 right-2">
-                            <Badge className="bg-white/80 text-pink-500 hover:bg-white">{event.date}</Badge>
+                            <Badge className="bg-white/80 text-pink-500 hover:bg-white dark:bg-gray-800/80 dark:text-pink-300 dark:hover:bg-gray-800">
+                              {event.date}
+                            </Badge>
                           </div>
                         </div>
                         <CardHeader>
-                          <CardTitle className="text-pink-500">{event.title}</CardTitle>
-                          <CardDescription>{event.desc}</CardDescription>
+                          <CardTitle className="text-pink-500 dark:text-pink-300">{event.title}</CardTitle>
+                          <CardDescription className="dark:text-gray-400">{event.desc}</CardDescription>
                         </CardHeader>
                         <CardFooter>
                           <Button
                             variant="outline"
                             size="sm"
-                            className="border-pink-200 text-pink-500 hover:bg-pink-50"
+                            className="border-pink-200 text-pink-500 hover:bg-pink-50 dark:border-pink-800 dark:text-pink-300 dark:hover:bg-pink-900/20"
                           >
                             <HeartIcon className="mr-2 h-4 w-4" /> không có gì để xem
                           </Button>
@@ -642,7 +666,7 @@ export default function Home() {
             </section>
 
             {/* Sinh nhật thành viên */}
-            <section id="lien-he" className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE]">
+            <section id="lien-he" className="w-full py-12 md:py-24 lg:py-32 scroll-mt-20 bg-[#FDEDEE] dark:bg-gray-900">
               <div className="container px-4 md:px-6 relative">
                 <motion.div
                   initial={{ y: 20, opacity: 0 }}
@@ -652,10 +676,10 @@ export default function Home() {
                   className="flex flex-col items-center justify-center space-y-4 text-center"
                 >
                   <div className="space-y-2">
-                    <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500">
+                    <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500 dark:text-pink-300">
                       Sinh nhật thành viên
                     </h2>
-                    <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                    <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
                       Cùng nhau chúc mừng sinh nhật và tạo những kỷ niệm đáng nhớ!
                     </p>
                   </div>
@@ -668,15 +692,15 @@ export default function Home() {
           </main>
 
           {/* Footer */}
-          <footer className="w-full border-t py-6 bg-white">
+          <footer className="w-full border-t py-6 bg-white dark:bg-gray-900 dark:border-gray-800">
             <div className="container flex flex-col items-center justify-center gap-4 md:flex-row md:justify-between">
-              <p className="text-center text-sm leading-loose text-gray-500 md:text-left">
+              <p className="text-center text-sm leading-loose text-gray-500 md:text-left dark:text-gray-400">
                 © 2025 Create by .{" "}
                 <a
                   href="https://www.facebook.com/mou.guyn/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-500 hover:underline"
+                  className="text-blue-500 hover:underline dark:text-blue-400"
                 >
                   {" "}
                   Bảo Bảo
@@ -712,7 +736,10 @@ export default function Home() {
                     key={index}
                     className="transform transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
                   >
-                    <Link href={social.href} className="text-pink-400 hover:text-pink-600 transition-colors">
+                    <Link
+                      href={social.href}
+                      className="text-pink-400 hover:text-pink-600 transition-colors dark:text-pink-300 dark:hover:text-pink-400"
+                    >
                       <svg
                         className="h-5 w-5"
                         xmlns="http://www.w3.org/2000/svg"
