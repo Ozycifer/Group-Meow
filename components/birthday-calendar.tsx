@@ -581,7 +581,7 @@ export default function BirthdayCalendar() {
       <Dialog open={showMemoriesDialog} onOpenChange={setShowMemoriesDialog}>
         <DialogContent className="sm:max-w-[900px] max-h-[80vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-pink-500">Tất cả kỷ niệm sinh nhật</DialogTitle>
+            <DialogTitle className="text-2xl font-bold text-pink-500">Tất cả kỷ niệm </DialogTitle>
           </DialogHeader>
           <MemoriesGallery />
         </DialogContent>

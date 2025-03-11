@@ -161,7 +161,7 @@ export function MemoriesDialog({ open, onOpenChange }) {
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold text-pink-500 flex items-center gap-2">
             <Calendar className="h-5 w-5" />
-            Tất cả kỷ niệm sinh nhật
+            Tất cả kỷ niệm 
           </DialogTitle>
           <DialogDescription>
             Những khoảnh khắc đáng nhớ trong các buổi tiệc sinh nhật của thành viên nhóm.
