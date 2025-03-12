@@ -12,8 +12,8 @@ const nunito = Nunito({
 })
 
 export const metadata: Metadata = {
-  title: "Anime Club",
-  description: "Website cho nhóm anime của chúng tôi",
+  title: "Meow",
+  description: "Website Meow.",
 }
 
 export default function RootLayout({

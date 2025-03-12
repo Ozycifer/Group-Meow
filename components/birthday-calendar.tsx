@@ -723,7 +723,6 @@ export default function BirthdayCalendar() {
               className="text-pink-500 border-pink-200 hover:bg-pink-100/50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/30 font-medium px-5 py-2 shadow-sm hover:shadow-md transition-all"
               onClick={() => {
                 setShowMemoriesDialog(true)
-              
               }}
             >
               <svg

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { motion, AnimatePresence } from "framer-motion"
@@ -39,14 +39,26 @@ const birthdayMemories = [
     likes: 15,
     category: "2023",
   },
-  
 ]
 
+// Cập nhật hàm MemoriesGallery để sử dụng localStorage cho lượt thích
 export function MemoriesGallery() {
   const [selectedFilter, setSelectedFilter] = useState("all")
   const [showFilters, setShowFilters] = useState(false)
   const [selectedMemory, setSelectedMemory] = useState(null)
-  const [likedMemories, setLikedMemories] = useState({})
+  const [likedMemories, setLikedMemories] = useState(() => {
+    // Kiểm tra xem có đang ở môi trường client không
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("likedMemories")
+      return saved ? JSON.parse(saved) : {}
+    }
+    return {}
+  })
+
+  // Thêm useEffect để lưu likedMemories vào localStorage khi nó thay đổi
+  useEffect(() => {
+    localStorage.setItem("likedMemories", JSON.stringify(likedMemories))
+  }, [likedMemories])
 
   // Lọc kỷ niệm theo năm
   const filteredMemories =
@@ -56,10 +68,12 @@ export function MemoriesGallery() {
 
   // Xử lý like
   const handleLike = (memoryId) => {
-    setLikedMemories((prev) => ({
-      ...prev,
-      [memoryId]: !prev[memoryId],
-    }))
+    const newLikedMemories = {
+      ...likedMemories,
+      [memoryId]: !likedMemories[memoryId],
+    }
+    setLikedMemories(newLikedMemories)
+    localStorage.setItem("likedMemories", JSON.stringify(newLikedMemories))
   }
 
   // Hiệu ứng animation cho danh sách
