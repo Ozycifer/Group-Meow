@@ -26,8 +26,6 @@ export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const membersPerPage = 8
-
-  // Danh sách thành viên mẫu
   const allMembers = [
     {
       name: "Kiều Anh",
@@ -45,7 +43,7 @@ export default function Home() {
       imageUrl: "/NH.webp",
     },
     {
-      name: "Túc Duyên",
+      name: "T��c Duyên",
       role: "Thành viên",
       avatar: "HD",
       color: "bg-blue-200",
@@ -78,7 +76,7 @@ export default function Home() {
       role: "Thành viên",
       avatar: "KN",
       color: "bg-orange-200",
-      imageUrl: "/KN.png",
+      imageUrl: "/placeholder.svg?height=96&width=96&text=🐺",
     },
     {
       name: "Phát Trương",
@@ -102,7 +100,7 @@ export default function Home() {
       imageUrl: "/placeholder.svg?height=96&width=96&text=👼",
     },
     {
-      name: "Aki",
+      name: "Kiryu Coco",
       role: "Thành viên",
       avatar: "KC",
       color: "bg-orange-200",

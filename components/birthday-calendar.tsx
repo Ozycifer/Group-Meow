@@ -415,7 +415,7 @@ export default function BirthdayCalendar() {
                   />
                 </div>
 
-                {/* Hiệu ứng sparkles */}
+                {/* Hi���u ứng sparkles */}
                 <AnimatePresence>
                   {showSparkles && (
                     <>

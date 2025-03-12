@@ -3,6 +3,7 @@ import "@/app/globals.css"
 import { Nunito } from "next/font/google"
 import type { Metadata } from "next"
 import { ThemeProvider } from "@/components/theme-provider"
+import { ScrollToTop } from "@/components/scroll-to-top"
 import Script from "next/script"
 
 const nunito = Nunito({
@@ -13,7 +14,7 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   title: "Meow",
-  description: "Website Meow.",
+  description: "Website Meow",
 }
 
 export default function RootLayout({
@@ -32,6 +33,7 @@ export default function RootLayout({
       <body className={`${nunito.className} font-sans`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={true} disableTransitionOnChange>
           {children}
+          <ScrollToTop />
         </ThemeProvider>
       </body>
     </html>
