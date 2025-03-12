@@ -3,6 +3,7 @@ import "@/app/globals.css"
 import { Nunito } from "next/font/google"
 import type { Metadata } from "next"
 import { ThemeProvider } from "@/components/theme-provider"
+import Script from "next/script"
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -11,8 +12,8 @@ const nunito = Nunito({
 })
 
 export const metadata: Metadata = {
-  title: "Meow",
-  description: "Website Meow",
+  title: "Anime Club",
+  description: "Website cho nhóm anime của chúng tôi",
 }
 
 export default function RootLayout({
@@ -22,6 +23,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="vi" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <Script
+          src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"
+          strategy="beforeInteractive"
+        />
+      </head>
       <body className={`${nunito.className} font-sans`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={true} disableTransitionOnChange>
           {children}
