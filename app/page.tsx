@@ -76,7 +76,7 @@ export default function Home() {
       role: "Thành viên",
       avatar: "KN",
       color: "bg-orange-200",
-      imageUrl: "/placeholder.svg?height=96&width=96&text=🐺",
+      imageUrl: "/KN.png",
     },
     {
       name: "Phát Trương",
@@ -100,7 +100,7 @@ export default function Home() {
       imageUrl: "/placeholder.svg?height=96&width=96&text=👼",
     },
     {
-      name: "Kiryu Coco",
+      name: "Aki",
       role: "Thành viên",
       avatar: "KC",
       color: "bg-orange-200",
@@ -490,7 +490,7 @@ export default function Home() {
                       Thành viên nhóm
                     </h2>
                     <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
-                      Gặp gỡ các thành viên khó tính(mỗi Bảo Bảo là dễ thương!).
+                      Gặp gỡ các thành viên khó tính <br />(mỗi Bảo Bảo là dễ thương!).
                     </p>
                   </div>
                 </motion.div>

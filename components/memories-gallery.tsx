@@ -236,7 +236,7 @@ export function MemoriesGallery() {
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-transparent bg-clip-text flex items-center gap-2">
               <Calendar className="h-5 w-5 text-pink-500" />
-              Tất cả kỷ niệm sinh nhật
+              Tất cả kỷ niệm 
             </h3>
 
             <div className="relative">

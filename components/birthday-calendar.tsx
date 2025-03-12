@@ -142,30 +142,30 @@ const birthdayMemories = [
   {
     id: 2,
     src: "/KAnh.png",
-    title: "Tiệc sinh nhật Kiều Anh",
+    title: "Loading...",
     date: "29/11/2023",
     member: "Kiều Anh",
-    description: "Kỷ niệm tuổi mới với những món quà bất ngờ từ mọi người.",
+    description: "Loading....",
     likes: 18,
     category: "2023",
   },
   {
     id: 3,
     src: "/Hải.png",
-    title: "Văn Hải đón tuổi mới",
+    title: "Loading...",
     date: "23/10/2023",
     member: "Văn Hải",
-    description: "Buổi offline nhỏ nhưng đầy ý nghĩa cùng những người bạn thân thiết.",
+    description: "Loading....",
     likes: 15,
     category: "2023",
   },
   {
     id: 4,
     src: "/HD.webp",
-    title: "Hoàng Du & những người bạn",
+    title: "Loading...",
     date: "26/08/2023",
     member: "Hoàng Du",
-    description: "Bữa tiệc đầy bất ngờ và niềm vui không ngừng.",
+    description: "Loading...",
     likes: 20,
     category: "2023",
   },
@@ -475,7 +475,7 @@ export default function BirthdayCalendar() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-pink-500 hover:text-pink-600 dark:text-pink-400 dark:hover:text-pink-300"
-                  onClick={triggerConfetti}
+                  
                 >
                   <Heart className="h-4 w-4" /> Gửi lời chúc
                 </motion.button>
@@ -733,7 +733,7 @@ export default function BirthdayCalendar() {
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
           </svg>
-          Kỷ niệm sinh nhật
+          Kỷ niệm 
         </h4>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
@@ -822,7 +822,7 @@ export default function BirthdayCalendar() {
         <DialogContent className="sm:max-w-[900px] max-h-[80vh] overflow-y-auto bg-gradient-to-br from-white to-pink-50 dark:from-gray-900 dark:to-gray-800 border-pink-200 dark:border-pink-800">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-transparent bg-clip-text">
-              Tất cả kỷ niệm sinh nhật
+              Tất cả kỷ niệm 
             </DialogTitle>
           </DialogHeader>
           <MemoriesGallery />
