@@ -127,6 +127,50 @@ const memberBirthdays = [
   },
 ]
 
+// Danh sách kỷ niệm sinh nhật - đảm bảo ID khớp với memories-gallery.tsx
+const birthdayMemories = [
+  {
+    id: 1,
+    src: "/12.webp",
+    title: "Sinh nhật Bảo Bảo 2024",
+    date: "16/02/2024",
+    member: "Bảo Bảo",
+    description: "Buổi tiệc sinh nhật đáng nhớ với bánh kem và những người bạn thân thiết.",
+    likes: 24,
+    category: "2024",
+  },
+  {
+    id: 2,
+    src: "/KAnh.png",
+    title: "Tiệc sinh nhật Kiều Anh",
+    date: "29/11/2023",
+    member: "Kiều Anh",
+    description: "Kỷ niệm tuổi mới với những món quà bất ngờ từ mọi người.",
+    likes: 18,
+    category: "2023",
+  },
+  {
+    id: 3,
+    src: "/Hải.png",
+    title: "Văn Hải đón tuổi mới",
+    date: "23/10/2023",
+    member: "Văn Hải",
+    description: "Buổi offline nhỏ nhưng đầy ý nghĩa cùng những người bạn thân thiết.",
+    likes: 15,
+    category: "2023",
+  },
+  {
+    id: 4,
+    src: "/HD.webp",
+    title: "Hoàng Du & những người bạn",
+    date: "26/08/2023",
+    member: "Hoàng Du",
+    description: "Bữa tiệc đầy bất ngờ và niềm vui không ngừng.",
+    likes: 20,
+    category: "2023",
+  },
+]
+
 // Tên các tháng
 const monthNames = [
   "Tháng 1",
@@ -196,6 +240,16 @@ export default function BirthdayCalendar() {
   // State để quản lý hiệu ứng
   const [showSparkles, setShowSparkles] = useState(false)
 
+  // Thêm vào sau các state hiện có
+  const [likedMemories, setLikedMemories] = useState(() => {
+    // Kiểm tra xem có đang ở môi trường client không
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("likedMemories")
+      return saved ? JSON.parse(saved) : {}
+    }
+    return {}
+  })
+
   // Cập nhật thông tin lịch khi tháng hoặc năm thay đổi
   useEffect(() => {
     // Tính ngày đầu tiên của tháng (0 = Chủ Nhật, 1 = Thứ 2, ...)
@@ -217,6 +271,16 @@ export default function BirthdayCalendar() {
     // Tìm sinh nhật gần nhất
     findNextBirthday()
   }, [currentMonth, currentYear])
+
+  // Thêm useEffect để đồng bộ với localStorage
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("likedMemories")
+      if (saved) {
+        setLikedMemories(JSON.parse(saved))
+      }
+    }
+  }, [])
 
   // Hiệu ứng sparkles
   useEffect(() => {
@@ -307,6 +371,16 @@ export default function BirthdayCalendar() {
       const [memberDay] = member.date.split("/").map(Number)
       return memberDay === day
     })
+  }
+
+  // Thêm vào sau các hàm hiện có
+  const handleLike = (memoryId) => {
+    const newLikedMemories = {
+      ...likedMemories,
+      [memoryId]: !likedMemories[memoryId],
+    }
+    setLikedMemories(newLikedMemories)
+    localStorage.setItem("likedMemories", JSON.stringify(newLikedMemories))
   }
 
   return (
@@ -663,56 +737,54 @@ export default function BirthdayCalendar() {
         </h4>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
-          {[
-            { src: "/12.webp", title: "Loading...", date: "16/02/2024" },
-            { src: "/KAnh.png", title: "Loading...", date: "29/11/2023" },
-            { src: "/Hải.png", title: "Loading...", date: "23/10/2023" },
-            { src: "/HD.webp", title: "Loading...", date: "26/08/2023" },
-            { src: "/HM.webp", title: "Hoàng Minh & bánh kem", date: "26/09/2023" },
-            { src: "/zxc.webp", title: "Bữa tiệc bất ngờ", date: "14/02/2024" },
-            { src: "/TH1.webp", title: "Kỷ niệm đáng nhớ", date: "10/05/2023" },
-            { src: "/PT.png", title: "Offline party", date: "18/06/2023" },
-          ]
-            .slice(0, 4)
-            .map((item, index) => (
-              <motion.div
-                key={index}
-                className="relative rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: index * 0.1 }}
-                whileHover={{ y: -8, scale: 1.03 }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-t from-pink-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <Image
-                  src={item.src || "/placeholder.svg"}
-                  alt={item.title}
-                  width={200}
-                  height={200}
-                  className="w-full h-auto object-cover aspect-square"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
-                  <p className="text-white text-sm font-bold">{item.title}</p>
-                  <div className="flex items-center justify-between mt-1">
-                    <p className="text-white/90 text-xs">{item.date}</p>
+          {birthdayMemories.slice(0, 4).map((item) => (
+            <motion.div
+              key={item.id}
+              className="relative rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: (item.id - 1) * 0.1 }}
+              whileHover={{ y: -8, scale: 1.03 }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-t from-pink-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <Image
+                src={item.src || "/placeholder.svg"}
+                alt={item.title}
+                width={200}
+                height={200}
+                className="w-full h-auto object-cover aspect-square"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
+                <p className="text-white text-sm font-bold">{item.title}</p>
+                <div className="flex items-center justify-between mt-1">
+                  <p className="text-white/90 text-xs">{item.date}</p>
+                  <div className="flex items-center gap-1">
                     <motion.div
                       whileHover={{ scale: 1.2 }}
                       whileTap={{ scale: 0.9 }}
-                      className="text-pink-300 hover:text-pink-200"
+                      className={`${likedMemories[item.id] ? "text-pink-500" : "text-pink-300 hover:text-pink-200"}`}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        handleLike(item.id)
+                      }}
                     >
-                      <Heart className="h-4 w-4" />
+                      <Heart className={`h-4 w-4 ${likedMemories[item.id] ? "fill-pink-500" : ""}`} />
                     </motion.div>
+                    <span className="text-white/90 text-xs">
+                      {likedMemories[item.id] ? item.likes + 1 : item.likes}
+                    </span>
                   </div>
                 </div>
+              </div>
 
-                {/* Ribbon */}
-                <div className="absolute top-0 right-0 bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs font-bold py-1 px-3 rounded-bl-lg shadow-md">
-                  NEW
-                </div>
-              </motion.div>
-            ))}
+              {/* Ribbon */}
+              <div className="absolute top-0 right-0 bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs font-bold py-1 px-3 rounded-bl-lg shadow-md">
+                NEW
+              </div>
+            </motion.div>
+          ))}
         </div>
 
         <div className="mt-6 text-center relative z-10">
