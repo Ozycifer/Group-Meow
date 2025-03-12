@@ -102,7 +102,7 @@ export default function Home() {
       imageUrl: "/placeholder.svg?height=96&width=96&text=👼",
     },
     {
-      name: "Kiryu Coco",
+      name: "Aki",
       role: "Thành viên",
       avatar: "KC",
       color: "bg-orange-200",
