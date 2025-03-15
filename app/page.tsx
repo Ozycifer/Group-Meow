@@ -14,6 +14,7 @@ import {
   HeartIcon,
   MenuIcon,
   ShoppingCart,
+  Heart,
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
@@ -33,14 +34,15 @@ export default function Home() {
       avatar: "KA",
       color: "bg-pink-400",
       imageUrl: "KA.webp",
+      facebook: "https://www.facebook.com/hyakkieu",
     },
-
     {
       name: "Nguyễn Hải",
       role: "Thay tôi chăm sóc cô ấy",
       avatar: "NH",
       color: "bg-blue-400",
       imageUrl: "/NH.webp",
+      facebook: "https://www.facebook.com/muaxua.con",
     },
     {
       name: "Túc Duyên",
@@ -48,6 +50,7 @@ export default function Home() {
       avatar: "HD",
       color: "bg-blue-200",
       imageUrl: "/HD.webp",
+      facebook: "https://www.facebook.com/tuc.duyen.0862",
     },
     {
       name: "Hoàng Minh",
@@ -56,6 +59,7 @@ export default function Home() {
       color: "bg-gray-200",
       imageUrl: "/HM.webp",
       objectFit: "cover",
+      facebook: "https://www.facebook.com/profile.php?id=100024131404592",
     },
     {
       name: "Tịnh Hương",
@@ -63,6 +67,7 @@ export default function Home() {
       avatar: "TH",
       color: "bg-white",
       imageUrl: "/TH1.webp",
+      facebook: "https://www.facebook.com/tinh.huong.689",
     },
     {
       name: "Hồng Phúc",
@@ -70,6 +75,7 @@ export default function Home() {
       avatar: "HP",
       color: "bg-green-300",
       imageUrl: "/HP.webp",
+      facebook: "https://www.facebook.com/lf.phukngu7",
     },
     {
       name: "Khôi Nguyên",
@@ -77,6 +83,7 @@ export default function Home() {
       avatar: "KN",
       color: "bg-orange-200",
       imageUrl: "/KN.png",
+      facebook: "https://www.facebook.com/nguyen.garion.5",
     },
     {
       name: "Phát Trương",
@@ -84,6 +91,7 @@ export default function Home() {
       avatar: "PT",
       color: "bg-indigo-200",
       imageUrl: "/PT.png",
+      facebook: "https://www.facebook.com/phat.truong.636729",
     },
     {
       name: "Vân Khánh",
@@ -91,6 +99,7 @@ export default function Home() {
       avatar: "VK",
       color: "bg-cyan-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=💫",
+      facebook: "",
     },
     {
       name: "Lâm Nguyễn",
@@ -98,48 +107,16 @@ export default function Home() {
       avatar: "LN",
       color: "bg-sky-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=👼",
+      facebook: "https://www.facebook.com/lam.ng.88226",
     },
-    {
-      name: "Aki",
-      role: "Thành viên",
-      avatar: "KC",
-      color: "bg-orange-200",
-      imageUrl: "/placeholder.svg?height=96&width=96&text=🐉",
-    },
-    {
-      name: "Tsunomaki Watame",
-      role: "Thành viên",
-      avatar: "TW",
-      color: "bg-yellow-100",
-      imageUrl: "/placeholder.svg?height=96&width=96&text=🐑",
-    },
-    {
-      name: "Tokoyami Towa",
-      role: "Thành viên",
-      avatar: "TT",
-      color: "bg-purple-300",
-      imageUrl: "/placeholder.svg?height=96&width=96&text=😈",
-    },
-    {
-      name: "Himemori Luna",
-      role: "Thành viên",
-      avatar: "HL",
-      color: "bg-pink-100",
-      imageUrl: "/placeholder.svg?height=96&width=96&text=👑",
-    },
-    {
-      name: "Yukihana Lamy",
-      role: "Thành viên",
-      avatar: "YL",
-      color: "bg-blue-100",
-      imageUrl: "/placeholder.svg?height=96&width=96&text=❄️",
-    },
+    
     {
       name: "Bảo Bảo",
       role: "Thành viên",
       avatar: "BB",
       color: "bg-gray-500",
       imageUrl: "/zxc.webp",
+      facebook: "https://www.facebook.com/mou.guyn/",
     },
   ]
 
@@ -327,8 +304,12 @@ export default function Home() {
                 className="flex items-center gap-2"
               >
                 <ThemeToggle />
-                <Button className="bg-pink-500 hover:bg-pink-600 dark:bg-pink-600 dark:hover:bg-pink-700">
-                  <HeartIcon className="mr-2 h-4 w-4" /> Tham gia
+                <Button className="bg-pink-500 hover:bg-pink-600 text-white shadow-sm transition-all hover:shadow-md dark:bg-pink-600 dark:hover:bg-pink-700 group">
+                  <HeartIcon className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform" />
+                  <span className="relative">
+                    Tham gia
+                    <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                  </span>
                 </Button>
               </motion.div>
             </div>
@@ -366,18 +347,25 @@ export default function Home() {
                   <motion.div variants={slideUp} className="flex flex-col sm:flex-row gap-4 mt-8">
                     <Button
                       size="lg"
-                      className="bg-pink-500 hover:bg-pink-600 rounded-full px-8 dark:bg-pink-600 dark:hover:bg-pink-700"
+                      className="bg-pink-500 hover:bg-pink-600 rounded-full px-8 dark:bg-pink-600 dark:hover:bg-pink-700 shadow-sm hover:shadow-md transition-all group"
                       onClick={() => scrollToSection("gioi-thieu")}
                     >
-                      <HeartIcon className="mr-2 h-5 w-5" /> Tìm hiểu thêm
+                      <HeartIcon className="mr-2 h-5 w-5 group-hover:animate-pulse" />
+                      <span className="relative">
+                        Tìm hiểu thêm
+                        <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform"></span>
+                      </span>
                     </Button>
                     <Button
                       variant="outline"
                       size="lg"
-                      className="bg-white/80 text-pink-500 hover:bg-white hover:text-pink-600 rounded-full px-8 border-pink-200 dark:bg-gray-800/80 dark:text-pink-300 dark:hover:bg-gray-800 dark:border-pink-800"
+                      className="bg-white/80 text-pink-500 hover:bg-white hover:text-pink-600 rounded-full px-8 border-pink-200 dark:bg-gray-800/80 dark:text-pink-300 dark:hover:bg-gray-800 dark:border-pink-800 shadow-sm hover:shadow-md transition-all"
                       onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}
                     >
-                      Contact
+                      <span className="relative">
+                        Contact
+                        <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-pink-500 dark:bg-pink-300 transform scale-x-0 hover:scale-x-100 transition-transform"></span>
+                      </span>
                     </Button>
                   </motion.div>
                 </motion.div>
@@ -409,6 +397,7 @@ export default function Home() {
                     </p>
                   </div>
                 </motion.div>
+
                 <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 lg:grid-cols-2 lg:gap-12">
                   <motion.div
                     className="flex flex-col justify-center space-y-4"
@@ -422,51 +411,73 @@ export default function Home() {
                         {
                           icon: <UsersIcon className="h-6 w-6 text-pink-500 dark:text-pink-300" />,
                           title: "Cộng đồng thân thiện (đôi khi không)",
-                          desc: ".",
+                          desc: "Nơi tụ họp của những người bạn yêu thích anime và manga, cùng nhau chia sẻ đam mê và kỷ niệm.",
                         },
                         {
                           icon: <ShoppingCart className="h-6 w-6 text-pink-500 dark:text-pink-300" />,
                           title: "Bảo Bảo Store",
-                          desc: "Mua gì cũng bán ,miễn là có tiền.",
+                          desc: "Mua gì cũng bán, miễn là có tiền. Từ manga đến figure, từ cosplay đến phụ kiện anime.",
                         },
                         {
                           icon: <MapPinIcon className="h-6 w-6 text-pink-500 dark:text-pink-300" />,
                           title: "Offline meeting 3 miền",
-                          desc: "Là điều mà hiện tại và cả tương lai không bao giờ làm được.",
+                          desc: "Là điều mà hiện tại và cả tương lai không bao giờ làm được, nhưng vẫn luôn mơ ước.",
                         },
                       ].map((item, index) => (
                         <motion.div
                           key={index}
-                          className="flex items-center gap-3"
+                          className="group flex items-start gap-4 rounded-xl p-4 transition-all hover:bg-pink-50 dark:hover:bg-pink-900/20"
                           initial={{ y: 10, opacity: 0 }}
                           whileInView={{ y: 0, opacity: 1 }}
                           viewport={{ once: true }}
                           transition={{ duration: 0.3, delay: index * 0.1 }}
+                          whileHover={{ x: 5 }}
                         >
-                          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-pink-100 dark:bg-pink-900/50">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-pink-100 dark:bg-pink-900/50 text-pink-500 dark:text-pink-300 shadow-md group-hover:shadow-lg transition-all">
                             {item.icon}
                           </div>
                           <div className="text-left">
-                            <h3 className="font-semibold text-pink-500 dark:text-pink-300">{item.title}</h3>
-                            <p className="text-sm text-gray-500 dark:text-gray-400">{item.desc}</p>
+                            <h3 className="font-semibold text-pink-500 dark:text-pink-300 text-lg group-hover:text-pink-600 dark:group-hover:text-pink-200 transition-colors">
+                              {item.title}
+                            </h3>
+                            <p className="text-gray-500 dark:text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors">
+                              {item.desc}
+                            </p>
                           </div>
                         </motion.div>
                       ))}
                     </ul>
+
+                    <motion.div
+                      className="mt-6"
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.5 }}
+                    >
+                      <Button className="bg-pink-500 hover:bg-pink-600 dark:bg-pink-600 dark:hover:bg-pink-700 text-white shadow-sm hover:shadow-md transform hover:-translate-y-1 transition-all">
+                        <Heart className="mr-2 h-4 w-4 animate-pulse" /> Tham gia nhóm
+                      </Button>
+                    </motion.div>
                   </motion.div>
+
                   <motion.div
-                    className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
+                    className="relative mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
                     initial={{ x: 30, opacity: 0 }}
                     whileInView={{ x: 0, opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5 }}
                   >
+                    <div className="absolute inset-0 bg-pink-500/10 rounded-xl"></div>
                     <img
                       alt="Hình ảnh nhóm anime"
-                      className="aspect-video object-cover rounded-xl shadow-lg"
+                      className="aspect-video object-cover rounded-xl shadow-lg transition-transform duration-500 hover:scale-105"
                       src="/animeow.jpg"
                       loading="lazy"
                     />
+                    <div className="absolute bottom-4 right-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-lg px-3 py-1 text-sm font-medium text-pink-500 dark:text-pink-300 shadow-md">
+                      Anime Club
+                    </div>
                   </motion.div>
                 </div>
               </div>
@@ -486,26 +497,45 @@ export default function Home() {
                   className="flex flex-col items-center justify-center space-y-4 text-center"
                 >
                   <div className="space-y-2">
+                    <div className="inline-block rounded-full bg-pink-100 px-4 py-1 text-sm font-medium text-pink-500 dark:bg-pink-900/50 dark:text-pink-300">
+                      Thành viên
+                    </div>
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-pink-500 dark:text-pink-300">
                       Thành viên nhóm
                     </h2>
                     <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
-                      Gặp gỡ các thành viên khó tính <br />(mỗi Bảo Bảo là dễ thương!).
+                      Gặp gỡ các thành viên khó tính (mỗi Bảo Bảo là dễ thương!)
                     </p>
                   </div>
                 </motion.div>
-                <div className="mx-auto grid max-w-6xl gap-4 sm:gap-6 lg:gap-8 py-12 grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+
+                <div className="relative mt-8 mb-12">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-pink-200 dark:border-pink-800"></div>
+                  </div>
+                  <div className="relative flex justify-center">
+                    <span className="bg-[#FDEDEE] dark:bg-gray-900 px-4 text-sm text-pink-500 dark:text-pink-300 font-medium">
+                      Thành viên hiện tại
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mx-auto grid max-w-6xl gap-6 sm:gap-8 py-8 grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                   {currentMembers.map((member, index) => (
                     <motion.div
                       key={index}
-                      className="group flex flex-col items-center space-y-2 sm:space-y-4 rounded-xl bg-white dark:bg-gray-800 p-3 sm:p-4 shadow-md transition-all hover:shadow-lg hover:-translate-y-1"
+                      className="group relative flex flex-col items-center space-y-4 rounded-xl bg-white dark:bg-gray-800 p-4 sm:p-6 shadow-md transition-all hover:shadow-xl hover:-translate-y-2 overflow-hidden"
                       initial={{ y: 20, opacity: 0 }}
                       whileInView={{ y: 0, opacity: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.3, delay: index * 0.05 }}
                     >
+                      {/* Background decoration */}
+                      <div className="absolute -top-10 -right-10 w-20 h-20 bg-pink-300/20 rounded-full blur-xl transform group-hover:scale-150 transition-transform duration-500"></div>
+                      <div className="absolute -bottom-10 -left-10 w-20 h-20 bg-pink-300/20 rounded-full blur-xl transform group-hover:scale-150 transition-transform duration-500"></div>
+
                       <div
-                        className={`relative h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 lg:h-32 lg:w-32 overflow-hidden rounded-full ${member.color} p-1`}
+                        className={`relative h-24 w-24 sm:h-28 sm:w-28 md:h-32 md:w-32 overflow-hidden rounded-full ${member.color} p-1 shadow-lg group-hover:shadow-xl transition-all z-10`}
                       >
                         <Avatar className="h-full w-full">
                           <AvatarImage
@@ -519,19 +549,49 @@ export default function Home() {
                         </Avatar>
                         <div className="absolute inset-0 rounded-full bg-pink-500/0 group-hover:bg-pink-500/10 transition-colors"></div>
                       </div>
-                      <div className="space-y-1 text-center">
-                        <h3 className="font-semibold text-xs sm:text-sm md:text-base text-pink-500 dark:text-pink-300">
+
+                      <div className="space-y-2 text-center z-10">
+                        <h3 className="font-semibold text-pink-500 dark:text-pink-300 text-lg group-hover:text-pink-600 dark:group-hover:text-pink-200 transition-colors">
                           {member.name}
                         </h3>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">{member.role}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors">
+                          {member.role}
+                        </p>
                       </div>
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+
+                      <div className="opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
                         <Badge
                           variant="outline"
                           className="bg-pink-50 text-pink-500 border-pink-200 text-xs dark:bg-pink-900/30 dark:text-pink-300 dark:border-pink-800"
                         >
-                          <HeartIcon className="h-3 w-3 mr-1" /> Kawaii
+                          <Heart className="h-3 w-3 mr-1 fill-pink-500 dark:fill-pink-400" /> Kawaii
                         </Badge>
+                      </div>
+
+                      {/* Social links - only visible on hover */}
+                      <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 rounded-full text-pink-400 hover:text-pink-500 hover:bg-pink-50 dark:text-pink-300 dark:hover:text-pink-200 dark:hover:bg-pink-900/20"
+                          onClick={() => {
+                            window.open(member.facebook, "_blank")
+                          }}
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                          </svg>
+                        </Button>
                       </div>
                     </motion.div>
                   ))}
@@ -539,42 +599,89 @@ export default function Home() {
 
                 {/* Phân trang */}
                 <div className="w-full py-8 flex justify-center items-center gap-2">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={prevPage}
-                    disabled={currentPage === 1}
-                    className="rounded-full border-pink-200 text-pink-500 dark:border-pink-800 dark:text-pink-300"
+                  <motion.div
+                    className="flex items-center gap-2 bg-white dark:bg-gray-800 p-2 rounded-xl shadow-md"
+                    initial={{ y: 20, opacity: 0 }}
+                    whileInView={{ y: 0, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.3 }}
                   >
-                    <ChevronLeftIcon className="h-4 w-4" />
-                  </Button>
-
-                  {Array.from({ length: totalPages }, (_, i) => (
                     <Button
-                      key={i}
-                      variant={currentPage === i + 1 ? "default" : "outline"}
-                      size="sm"
-                      onClick={() => paginate(i + 1)}
-                      className={
-                        currentPage === i + 1
-                          ? "bg-pink-500 hover:bg-pink-600 dark:bg-pink-600 dark:hover:bg-pink-700"
-                          : "border-pink-200 text-pink-500 dark:border-pink-800 dark:text-pink-300"
-                      }
+                      variant="outline"
+                      size="icon"
+                      onClick={prevPage}
+                      disabled={currentPage === 1}
+                      className="rounded-full border-pink-200 text-pink-500 dark:border-pink-800 dark:text-pink-300 hover:bg-pink-50 dark:hover:bg-pink-900/20 transform hover:scale-110 transition-transform disabled:opacity-50 disabled:hover:scale-100"
                     >
-                      {i + 1}
+                      <ChevronLeftIcon className="h-4 w-4" />
                     </Button>
-                  ))}
 
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={nextPage}
-                    disabled={currentPage === totalPages}
-                    className="rounded-full border-pink-200 text-pink-500 dark:border-pink-800 dark:text-pink-300"
-                  >
-                    <ChevronRightIcon className="h-4 w-4" />
-                  </Button>
+                    {Array.from({ length: totalPages }, (_, i) => (
+                      <Button
+                        key={i}
+                        variant={currentPage === i + 1 ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => paginate(i + 1)}
+                        className={
+                          currentPage === i + 1
+                            ? "bg-pink-500 hover:bg-pink-600 dark:bg-pink-600 dark:hover:bg-pink-700 text-white transform hover:scale-105 transition-transform"
+                            : "border-pink-200 text-pink-500 dark:border-pink-800 dark:text-pink-300 hover:bg-pink-50 dark:hover:bg-pink-900/20 transform hover:scale-105 transition-transform"
+                        }
+                      >
+                        {i + 1}
+                      </Button>
+                    ))}
+
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={nextPage}
+                      disabled={currentPage === totalPages}
+                      className="rounded-full border-pink-200 text-pink-500 dark:border-pink-800 dark:text-pink-300 hover:bg-pink-50 dark:hover:bg-pink-900/20 transform hover:scale-110 transition-transform disabled:opacity-50 disabled:hover:scale-100"
+                    >
+                      <ChevronRightIcon className="h-4 w-4" />
+                    </Button>
+                  </motion.div>
                 </div>
+
+                <motion.div
+                  className="mt-12 text-center"
+                  initial={{ y: 20, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                >
+                  <Button
+                    className="bg-pink-500 hover:bg-pink-600 dark:bg-pink-600 dark:hover:bg-pink-700 text-white shadow-sm hover:shadow-md transform hover:-translate-y-1 transition-all"
+                    onClick={() => {
+                      setCurrentPage(1)
+                      const allMembersSection = document.getElementById("thanh-vien")
+                      if (allMembersSection) {
+                        allMembersSection.scrollIntoView({ behavior: "smooth" })
+
+                        // Hiệu ứng nhấp nháy cho các thẻ thành viên
+                        const memberCards = document.querySelectorAll("#thanh-vien .group")
+                        memberCards.forEach((card, index) => {
+                          setTimeout(() => {
+                            card.classList.add("animate-pulse")
+                            setTimeout(() => {
+                              card.classList.remove("animate-pulse")
+                            }, 1000)
+                          }, index * 100)
+                        })
+
+                        // Hiển thị thông báo
+                        alert("Đang hiển thị tất cả thành viên! Hãy cuộn để xem thêm.")
+                      }
+                    }}
+                  >
+                    <UsersIcon className="mr-2 h-4 w-4" />
+                    <span className="relative">
+                      Xem tất cả thành viên
+                      <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-white transform scale-x-0 hover:scale-x-100 transition-transform"></span>
+                    </span>
+                  </Button>
+                </motion.div>
               </div>
             </section>
 
@@ -651,9 +758,13 @@ export default function Home() {
                           <Button
                             variant="outline"
                             size="sm"
-                            className="border-pink-200 text-pink-500 hover:bg-pink-50 dark:border-pink-800 dark:text-pink-300 dark:hover:bg-pink-900/20"
+                            className="border-pink-200 text-pink-500 hover:bg-pink-50 dark:border-pink-800 dark:text-pink-300 dark:hover:bg-pink-900/20 group transition-all"
                           >
-                            <HeartIcon className="mr-2 h-4 w-4" /> không có gì để xem
+                            <HeartIcon className="mr-2 h-4 w-4 group-hover:fill-pink-500 dark:group-hover:fill-pink-300 transition-colors" />
+                            <span className="relative">
+                              không có gì để xem
+                              <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-pink-500 dark:bg-pink-300 transform scale-x-0 group-hover:scale-x-100 transition-transform"></span>
+                            </span>
                           </Button>
                         </CardFooter>
                       </Card>
