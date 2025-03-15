@@ -411,12 +411,12 @@ export default function Home() {
                         {
                           icon: <UsersIcon className="h-6 w-6 text-pink-500 dark:text-pink-300" />,
                           title: "Cộng đồng thân thiện (đôi khi không)",
-                          desc: "Nơi tụ họp của những người bạn yêu thích anime và manga, cùng nhau chia sẻ đam mê và kỷ niệm.",
+                          desc: "tả tả cl.",
                         },
                         {
                           icon: <ShoppingCart className="h-6 w-6 text-pink-500 dark:text-pink-300" />,
                           title: "Bảo Bảo Store",
-                          desc: "Mua gì cũng bán, miễn là có tiền. Từ manga đến figure, từ cosplay đến phụ kiện anime.",
+                          desc: "Mua gì cũng bán, miễn là có tiền. .",
                         },
                         {
                           icon: <MapPinIcon className="h-6 w-6 text-pink-500 dark:text-pink-300" />,
