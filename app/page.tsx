@@ -476,7 +476,7 @@ export default function Home() {
                       loading="lazy"
                     />
                     <div className="absolute bottom-4 right-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-lg px-3 py-1 text-sm font-medium text-pink-500 dark:text-pink-300 shadow-md">
-                      Anime Club
+                      
                     </div>
                   </motion.div>
                 </div>
