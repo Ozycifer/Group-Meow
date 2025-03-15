@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronUp } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 export function ScrollToTop() {
@@ -10,7 +9,7 @@ export function ScrollToTop() {
   // Kiểm tra xem người dùng đã cuộn đến gần cuối trang chưa
   useEffect(() => {
     const toggleVisibility = () => {
-      // Hiển thị nút khi người dùng đã cuộn xuống 80% chiều cao trang
+      // Hiển thị khi người dùng đã cuộn xuống 80% chiều cao trang
       const scrollHeight = document.documentElement.scrollHeight
       const clientHeight = document.documentElement.clientHeight
       const scrollTop = document.documentElement.scrollTop || document.body.scrollTop
@@ -40,18 +39,25 @@ export function ScrollToTop() {
   return (
     <AnimatePresence>
       {isVisible && (
-        <motion.button
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.5 }}
+        <motion.div
+          className="fixed bottom-6 right-6 z-50"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-lg hover:shadow-xl focus:outline-none"
-          aria-label="Cuộn lên đầu trang"
         >
-          <ChevronUp className="h-5 w-5" />
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-20"></span>
-        </motion.button>
+          <motion.img
+            src="/scroll.png"
+            alt="Cuộn lên đầu trang"
+            className="h-20 w-20 cursor-pointer"
+            onClick={scrollToTop}
+            initial={{ x: 100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            whileHover={{ scale: 1.1, rotate: 10 }}
+            whileTap={{ scale: 0.9 }}
+          />
+        </motion.div>
       )}
     </AnimatePresence>
   )
