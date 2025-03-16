@@ -14,6 +14,15 @@ export function ThemeToggle() {
     setMounted(true)
   }, [])
 
+  // Đảm bảo class dark được áp dụng đúng
+  useEffect(() => {
+    if (resolvedTheme === "dark") {
+      document.documentElement.classList.add("dark")
+    } else {
+      document.documentElement.classList.remove("dark")
+    }
+  }, [resolvedTheme])
+
   if (!mounted) {
     return (
       <Button variant="ghost" size="icon" className="w-9 h-9 text-pink-500">
@@ -27,10 +36,21 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="w-9 h-9 text-pink-500 dark:text-pink-300"
+      className="w-9 h-9 text-pink-500 dark:text-pink-300 hover:bg-pink-100/50 dark:hover:bg-pink-900/30 transition-all rounded-full"
       aria-label="Toggle theme"
     >
-      {resolvedTheme === "dark" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+      <div className="relative w-5 h-5 overflow-hidden">
+        <Sun
+          className={`h-5 w-5 absolute transition-all duration-300 transform ${
+            resolvedTheme === "dark" ? "opacity-0 rotate-90 scale-0" : "opacity-100 rotate-0 scale-100"
+          }`}
+        />
+        <Moon
+          className={`h-5 w-5 absolute transition-all duration-300 transform ${
+            resolvedTheme === "dark" ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-0"
+          }`}
+        />
+      </div>
     </Button>
   )
 }
