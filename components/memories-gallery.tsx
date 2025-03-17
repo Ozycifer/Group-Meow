@@ -108,7 +108,7 @@ export function MemoriesGallery() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setSelectedMemory(null)}
-                className="text-pink-500 hover:text-pink-600 hover:bg-pink-50 dark:text-pink-400 dark:hover:text-pink-300 dark:hover:bg-pink-900/20 flex items-center gap-1 font-medium"
+                className="text-blue-500 hover:text-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:hover:text-blue-300 dark:hover:bg-blue-900/20 flex items-center gap-1 font-medium"
               >
                 <ChevronLeft className="h-4 w-4" /> Quay lại
               </Button>
@@ -126,7 +126,7 @@ export function MemoriesGallery() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4 }}
             >
-              <div className="absolute inset-0 bg-gradient-to-t from-pink-500/20 to-purple-500/20 opacity-50"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-blue-500/20 to-indigo-500/20 opacity-50"></div>
               <Image
                 src={selectedMemory.src || "/placeholder.svg"}
                 alt={selectedMemory.title}
@@ -184,11 +184,11 @@ export function MemoriesGallery() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className={`${likedMemories[selectedMemory.id] ? "text-pink-500 bg-pink-50 dark:bg-pink-900/20" : "text-gray-500 dark:text-gray-400"} hover:text-pink-600 hover:bg-pink-50 dark:hover:text-pink-300 dark:hover:bg-pink-900/20 flex items-center gap-1 font-medium`}
+                    className={`${likedMemories[selectedMemory.id] ? "text-blue-500 bg-blue-50 dark:bg-blue-900/20" : "text-gray-500 dark:text-gray-400"} hover:text-blue-600 hover:bg-blue-50 dark:hover:text-blue-300 dark:hover:bg-blue-900/20 flex items-center gap-1 font-medium`}
                     onClick={() => handleLike(selectedMemory.id)}
                   >
                     <Heart
-                      className={`h-4 w-4 ${likedMemories[selectedMemory.id] ? "fill-pink-500 dark:fill-pink-400" : ""}`}
+                      className={`h-4 w-4 ${likedMemories[selectedMemory.id] ? "fill-blue-500 dark:fill-blue-400" : ""}`}
                     />
                     {likedMemories[selectedMemory.id] ? selectedMemory.likes + 1 : selectedMemory.likes} lượt thích
                   </Button>
@@ -234,9 +234,9 @@ export function MemoriesGallery() {
         // Danh sách kỷ niệm
         <>
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-transparent bg-clip-text flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-pink-500" />
-              Tất cả kỷ niệm 
+            <h3 className="text-lg font-bold bg-gradient-to-r from-blue-500 to-indigo-500 text-transparent bg-clip-text flex items-center gap-2">
+              <Calendar className="h-5 w-5 text-blue-500" />
+              Tất cả kỷ niệm sinh nhật
             </h3>
 
             <div className="relative">
@@ -245,7 +245,7 @@ export function MemoriesGallery() {
                   variant="outline"
                   size="sm"
                   onClick={() => setShowFilters(!showFilters)}
-                  className="text-pink-500 border-pink-200 hover:bg-pink-50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/20 flex items-center gap-1 font-medium"
+                  className="text-blue-500 border-blue-200 hover:bg-blue-50 dark:border-blue-800 dark:text-blue-400 dark:hover:bg-blue-900/20 flex items-center gap-1 font-medium"
                 >
                   <Filter className="h-4 w-4" /> Lọc
                 </Button>
@@ -341,7 +341,7 @@ export function MemoriesGallery() {
                 variants={itemVariants}
                 onClick={() => setSelectedMemory(memory)}
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-pink-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-blue-500/20 to-indigo-500/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 <div className="aspect-square relative">
                   <Image src={memory.src || "/placeholder.svg"} alt={memory.title} fill className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
@@ -349,7 +349,7 @@ export function MemoriesGallery() {
                     <div className="flex items-center justify-between mt-1">
                       <p className="text-white/90 text-xs">{memory.date}</p>
                       <div className="flex items-center gap-1 text-white/90 text-xs">
-                        <Heart className={`h-3 w-3 ${likedMemories[memory.id] ? "fill-pink-400" : ""}`} />
+                        <Heart className={`h-3 w-3 ${likedMemories[memory.id] ? "fill-blue-400" : ""}`} />
                         {likedMemories[memory.id] ? memory.likes + 1 : memory.likes}
                       </div>
                     </div>
@@ -363,7 +363,7 @@ export function MemoriesGallery() {
 
                 {/* Hover effect */}
                 <motion.div
-                  className="absolute inset-0 border-2 border-transparent group-hover:border-pink-400 rounded-xl pointer-events-none"
+                  className="absolute inset-0 border-2 border-transparent group-hover:border-blue-400 rounded-xl pointer-events-none"
                   initial={false}
                   animate={{
                     scale: likedMemories[memory.id] ? [1, 1.05, 1] : 1,

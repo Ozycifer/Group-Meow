@@ -37,6 +37,9 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState("hero")
   const audioRef = useRef(null)
 
+  // Thêm state để kiểm tra thiết bị di động
+  const [isMobile, setIsMobile] = useState(false)
+
   const membersPerPage = 8
   const allMembers = [
     {
@@ -46,7 +49,6 @@ export default function Home() {
       color: "bg-pink-400",
       imageUrl: "KA.webp",
       facebook: "https://www.facebook.com/hyakkieu",
-      
     },
     {
       name: "Nguyễn Hải",
@@ -55,7 +57,6 @@ export default function Home() {
       color: "bg-blue-400",
       imageUrl: "/NH.webp",
       facebook: "https://www.facebook.com/muaxua.con",
-      
     },
     {
       name: "Túc Duyên",
@@ -64,7 +65,6 @@ export default function Home() {
       color: "bg-blue-200",
       imageUrl: "/HD.webp",
       facebook: "https://www.facebook.com/tuc.duyen.0862",
-      
     },
     {
       name: "Hoàng Minh",
@@ -74,7 +74,6 @@ export default function Home() {
       imageUrl: "/HM.webp",
       objectFit: "cover",
       facebook: "https://www.facebook.com/profile.php?id=100024131404592",
-     
     },
     {
       name: "Tịnh Hương",
@@ -83,7 +82,6 @@ export default function Home() {
       color: "bg-white",
       imageUrl: "/TH1.webp",
       facebook: "https://www.facebook.com/tinh.huong.689",
-      
     },
     {
       name: "Hồng Phúc",
@@ -92,7 +90,6 @@ export default function Home() {
       color: "bg-green-300",
       imageUrl: "/HP.webp",
       facebook: "https://www.facebook.com/lf.phukngu7",
-      
     },
     {
       name: "Khôi Nguyên",
@@ -101,7 +98,6 @@ export default function Home() {
       color: "bg-orange-200",
       imageUrl: "/KN.png",
       facebook: "https://www.facebook.com/nguyen.garion.5",
-      
     },
     {
       name: "Phát Trương",
@@ -110,7 +106,6 @@ export default function Home() {
       color: "bg-indigo-200",
       imageUrl: "/PT.png",
       facebook: "https://www.facebook.com/phat.truong.636729",
-      
     },
     {
       name: "Vân Khánh",
@@ -119,7 +114,6 @@ export default function Home() {
       color: "bg-cyan-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=💫",
       facebook: "",
-      
     },
     {
       name: "Lâm Nguyễn",
@@ -128,9 +122,8 @@ export default function Home() {
       color: "bg-sky-200",
       imageUrl: "/placeholder.svg?height=96&width=96&text=👼",
       facebook: "https://www.facebook.com/lam.ng.88226",
-      
     },
-    
+
     {
       name: "Bảo Bảo",
       role: "Thành viên",
@@ -138,7 +131,6 @@ export default function Home() {
       color: "bg-gray-500",
       imageUrl: "/zxc.webp",
       facebook: "https://www.facebook.com/mou.guyn/",
-      
     },
   ]
 
@@ -247,14 +239,17 @@ export default function Home() {
 
   // Tạo mảng cánh hoa với các thuộc tính ngẫu nhiên
   const petalConfigs = useMemo(() => {
-    return Array.from({ length: 15 }).map(() => ({
+    // Số lượng cánh hoa sẽ phụ thuộc vào thiết bị
+    const petalCount = isMobile ? 5 : 8
+
+    return Array.from({ length: petalCount }).map(() => ({
       left: `${Math.random() * 100}%`,
       delay: Math.random() * 5,
-      duration: Math.random() * 8 + 6,
-      scale: Math.random() * 0.5 + 0.8,
+      duration: isMobile ? Math.random() * 10 + 8 : Math.random() * 8 + 6, // Tăng thời gian trên mobile
+      scale: isMobile ? Math.random() * 0.3 + 0.5 : Math.random() * 0.5 + 0.8, // Giảm kích thước trên mobile
       rotate: Math.random() * 360,
     }))
-  }, [])
+  }, [isMobile])
 
   // Animations
   const fadeIn = {
@@ -278,17 +273,25 @@ export default function Home() {
   }
 
   // Hiệu ứng hover cho các nút
-  const buttonHoverEffect = {
-    scale: 1.05,
-    transition: { duration: 0.2 },
-  }
+  const buttonHoverEffect = isMobile
+    ? { scale: 1.02, transition: { duration: 0.2 } }
+    : { scale: 1.05, transition: { duration: 0.2 } }
 
   // Hiệu ứng hover cho các card
-  const cardHoverEffect = {
-    y: -10,
-    scale: 1.02,
-    transition: { duration: 0.3 },
-  }
+  const cardHoverEffect = isMobile
+    ? { y: -5, scale: 1.01, transition: { duration: 0.3 } }
+    : { y: -10, scale: 1.02, transition: { duration: 0.3 } }
+
+  // Thêm useEffect để kiểm tra thiết bị di động
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768)
+    }
+
+    checkMobile()
+    window.addEventListener("resize", checkMobile)
+    return () => window.removeEventListener("resize", checkMobile)
+  }, [])
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-b from-yellow-50 to-orange-50 dark:from-gray-900 dark:to-gray-800">
@@ -619,7 +622,7 @@ export default function Home() {
 
               {/* Scroll indicator */}
               <motion.div
-                className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+                className="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden md:block" // Thêm hidden md:block để ẩn trên mobile
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1, duration: 0.5 }}
@@ -770,9 +773,7 @@ export default function Home() {
                     <motion.div
                       className="absolute bottom-4 right-4 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-lg px-3 py-1 text-sm font-medium text-pink-500 dark:text-pink-300 shadow-md"
                       whileHover={{ scale: 1.1 }}
-                    >
-                      
-                    </motion.div>
+                    ></motion.div>
 
                     {/* Decorative elements */}
                     <motion.div
@@ -1325,7 +1326,7 @@ export default function Home() {
         </>
       )}
 
-      {/* Cánh hoa rơi - hiển thị trên cả mobile và desktop */}
+      {/* Cánh hoa rơi - chỉ hiển thị trên desktop */}
       {!isLoading && (
         <div className="fixed inset-0 pointer-events-none z-50">
           <div className="absolute top-0 left-0 w-full h-full overflow-hidden">
@@ -1333,7 +1334,7 @@ export default function Home() {
               <motion.img
                 key={index}
                 src="/petal.png"
-                className="absolute w-6 h-6"
+                className={`absolute w-6 h-6 ${isMobile ? "mobile-optimize" : ""}`}
                 style={{
                   top: "-10%",
                   left: config.left,

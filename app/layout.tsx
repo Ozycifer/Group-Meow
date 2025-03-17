@@ -25,12 +25,16 @@ export default function RootLayout({
   return (
     <html lang="vi" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="theme-color" content="#ffffff" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
         <Script
           src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"
           strategy="beforeInteractive"
         />
       </head>
-      <body className={`${nunito.className} font-sans`}>
+      <body className={`${nunito.className} font-sans will-change-auto`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={true} disableTransitionOnChange>
           {children}
           <ScrollToTop />

@@ -142,30 +142,30 @@ const birthdayMemories = [
   {
     id: 2,
     src: "/KAnh.png",
-    title: "Loading...",
+    title: "Tiệc sinh nhật Kiều Anh",
     date: "29/11/2023",
     member: "Kiều Anh",
-    description: "Loading....",
+    description: "Kỷ niệm tuổi mới với những món quà bất ngờ từ mọi người.",
     likes: 18,
     category: "2023",
   },
   {
     id: 3,
     src: "/Hải.png",
-    title: "Loading...",
+    title: "Văn Hải đón tuổi mới",
     date: "23/10/2023",
     member: "Văn Hải",
-    description: "Loading....",
+    description: "Buổi offline nhỏ nhưng đầy ý nghĩa cùng những người bạn thân thiết.",
     likes: 15,
     category: "2023",
   },
   {
     id: 4,
     src: "/HD.webp",
-    title: "Loading...",
+    title: "Hoàng Du & những người bạn",
     date: "26/08/2023",
     member: "Hoàng Du",
-    description: "Loading...",
+    description: "Bữa tiệc đầy bất ngờ và niềm vui không ngừng.",
     likes: 20,
     category: "2023",
   },
@@ -394,11 +394,11 @@ export default function BirthdayCalendar() {
           transition={{ duration: 0.5 }}
           className="relative"
         >
-          <div className="bg-gradient-to-r from-pink-100/90 to-purple-100/90 dark:from-pink-900/40 dark:to-purple-900/40 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-200 dark:border-pink-800 max-w-3xl mx-auto overflow-hidden">
+          <div className="bg-gradient-to-r from-blue-100/90 to-indigo-100/90 dark:from-blue-900/40 dark:to-indigo-900/40 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-blue-200 dark:border-blue-800 max-w-3xl mx-auto overflow-hidden">
             {/* Hiệu ứng nền */}
             <div className="absolute inset-0 overflow-hidden">
-              <div className="absolute -top-10 -left-10 w-40 h-40 bg-gradient-to-br from-pink-300/20 to-pink-500/20 rounded-full blur-xl"></div>
-              <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-gradient-to-br from-purple-300/20 to-purple-500/20 rounded-full blur-xl"></div>
+              <div className="absolute -top-10 -left-10 w-40 h-40 bg-gradient-to-br from-blue-300/20 to-blue-500/20 rounded-full blur-xl"></div>
+              <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-gradient-to-br from-indigo-300/20 to-indigo-500/20 rounded-full blur-xl"></div>
             </div>
 
             <div className="flex flex-col md:flex-row items-center gap-6 relative z-10">
@@ -415,7 +415,7 @@ export default function BirthdayCalendar() {
                   />
                 </div>
 
-                {/* Hi���u ứng sparkles */}
+                {/* Hiệu ứng sparkles */}
                 <AnimatePresence>
                   {showSparkles && (
                     <>
@@ -459,7 +459,7 @@ export default function BirthdayCalendar() {
                   {nextBirthday.name}
                 </h3>
                 <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-3">
-                  <Badge className="bg-gradient-to-r from-pink-100 to-pink-200 text-pink-600 hover:from-pink-200 hover:to-pink-300 dark:from-pink-900 dark:to-pink-800 dark:text-pink-300 flex items-center gap-1 px-3 py-1 text-sm">
+                  <Badge className="bg-gradient-to-r from-blue-100 to-blue-200 text-blue-600 hover:from-blue-200 hover:to-blue-300 dark:from-blue-900 dark:to-blue-800 dark:text-blue-300 flex items-center gap-1 px-3 py-1 text-sm">
                     <Calendar className="h-3.5 w-3.5" /> {nextBirthday.date}
                   </Badge>
                   <Badge className="bg-gradient-to-r from-purple-100 to-purple-200 text-purple-600 hover:from-purple-200 hover:to-purple-300 dark:from-purple-900 dark:to-purple-800 dark:text-purple-300 flex items-center gap-1 px-3 py-1 text-sm">
@@ -475,7 +475,7 @@ export default function BirthdayCalendar() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-pink-500 hover:text-pink-600 dark:text-pink-400 dark:hover:text-pink-300"
-                  
+                  onClick={triggerConfetti}
                 >
                   <Heart className="h-4 w-4" /> Gửi lời chúc
                 </motion.button>
@@ -487,7 +487,7 @@ export default function BirthdayCalendar() {
 
       {/* Lịch sinh nhật */}
       <motion.div
-        className="bg-gradient-to-br from-white/90 to-pink-50/90 dark:from-gray-800/90 dark:to-gray-900/90 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-200 dark:border-pink-800 relative overflow-hidden"
+        className="bg-gradient-to-br from-white/90 to-pink-50/90 dark:from-gray-800/90 dark:to-gray-900/90 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-blue-200 dark:border-blue-800 relative overflow-hidden"
         initial={{ y: 20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true }}
@@ -495,8 +495,8 @@ export default function BirthdayCalendar() {
       >
         {/* Hiệu ứng nền */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-pink-300/10 to-pink-500/10 rounded-full blur-xl"></div>
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-br from-purple-300/10 to-purple-500/10 rounded-full blur-xl"></div>
+          <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-300/10 to-blue-500/10 rounded-full blur-xl"></div>
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-br from-indigo-300/10 to-indigo-500/10 rounded-full blur-xl"></div>
         </div>
 
         {/* Điều hướng tháng */}
@@ -505,7 +505,7 @@ export default function BirthdayCalendar() {
             <Button
               variant="outline"
               size="sm"
-              className="border-pink-200 text-pink-500 hover:bg-pink-100/50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/30 font-medium"
+              className="border-blue-200 text-pink-500 hover:bg-pink-100/50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/30 font-medium"
               onClick={goToPreviousMonth}
             >
               <ChevronLeftIcon className="h-4 w-4 mr-1" /> Tháng trước
@@ -520,7 +520,7 @@ export default function BirthdayCalendar() {
             <Button
               variant="outline"
               size="sm"
-              className="border-pink-200 text-pink-500 hover:bg-pink-100/50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/30 font-medium"
+              className="border-blue-200 text-pink-500 hover:bg-pink-100/50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/30 font-medium"
               onClick={goToNextMonth}
             >
               Tháng sau <ChevronRightIcon className="h-4 w-4 ml-1" />
@@ -707,7 +707,7 @@ export default function BirthdayCalendar() {
 
       {/* Kỷ niệm sinh nhật */}
       <motion.div
-        className="mt-8 bg-gradient-to-br from-white/90 to-pink-50/90 dark:from-gray-800/90 dark:to-gray-900/90 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-200 dark:border-pink-800 relative overflow-hidden"
+        className="mt-8 bg-gradient-to-br from-white/90 to-pink-50/90 dark:from-gray-800/90 dark:to-gray-900/90 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-blue-200 dark:border-blue-800 relative overflow-hidden"
         initial={{ y: 20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true }}
@@ -715,8 +715,8 @@ export default function BirthdayCalendar() {
       >
         {/* Hiệu ứng nền */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-0 left-0 w-64 h-64 bg-gradient-to-br from-pink-300/10 to-pink-500/10 rounded-full blur-xl"></div>
-          <div className="absolute bottom-0 right-0 w-64 h-64 bg-gradient-to-br from-purple-300/10 to-purple-500/10 rounded-full blur-xl"></div>
+          <div className="absolute top-0 left-0 w-64 h-64 bg-gradient-to-br from-blue-300/10 to-blue-500/10 rounded-full blur-xl"></div>
+          <div className="absolute bottom-0 right-0 w-64 h-64 bg-gradient-to-br from-indigo-300/10 to-indigo-500/10 rounded-full blur-xl"></div>
         </div>
 
         <h4 className="text-lg font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-transparent bg-clip-text mb-4 flex items-center relative z-10">
@@ -733,7 +733,7 @@ export default function BirthdayCalendar() {
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
           </svg>
-          Kỷ niệm 
+          Kỷ niệm sinh nhật
         </h4>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
@@ -792,7 +792,7 @@ export default function BirthdayCalendar() {
             <Button
               variant="outline"
               size="sm"
-              className="text-pink-500 border-pink-200 hover:bg-pink-100/50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/30 font-medium px-5 py-2 shadow-sm hover:shadow-md transition-all"
+              className="text-pink-500 border-blue-200 hover:bg-pink-100/50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/30 font-medium px-5 py-2 shadow-sm hover:shadow-md transition-all"
               onClick={() => {
                 setShowMemoriesDialog(true)
               }}
@@ -822,7 +822,7 @@ export default function BirthdayCalendar() {
         <DialogContent className="sm:max-w-[900px] max-h-[80vh] overflow-y-auto bg-gradient-to-br from-white to-pink-50 dark:from-gray-900 dark:to-gray-800 border-pink-200 dark:border-pink-800">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-pink-500 to-purple-500 text-transparent bg-clip-text">
-              Tất cả kỷ niệm 
+              Tất cả kỷ niệm sinh nhật
             </DialogTitle>
           </DialogHeader>
           <MemoriesGallery />

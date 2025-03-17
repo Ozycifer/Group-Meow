@@ -25,7 +25,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <Button variant="ghost" size="icon" className="w-9 h-9 text-pink-500">
+      <Button variant="ghost" size="icon" className="w-9 h-9 text-blue-500">
         <Sun className="h-5 w-5" />
       </Button>
     )
@@ -36,7 +36,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="w-9 h-9 text-pink-500 dark:text-pink-300 hover:bg-pink-100/50 dark:hover:bg-pink-900/30 transition-all rounded-full"
+      className="w-9 h-9 text-blue-500 dark:text-blue-300 hover:bg-blue-100/50 dark:hover:bg-blue-900/30 transition-all rounded-full"
       aria-label="Toggle theme"
     >
       <div className="relative w-5 h-5 overflow-hidden">
