@@ -475,7 +475,7 @@ export default function BirthdayCalendar() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-pink-500 hover:text-pink-600 dark:text-pink-400 dark:hover:text-pink-300"
-                  onClick={triggerConfetti}
+                 
                 >
                   <Heart className="h-4 w-4" /> Gửi lời chúc
                 </motion.button>
