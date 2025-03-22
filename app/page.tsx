@@ -529,7 +529,8 @@ export default function Home() {
                 <ThemeToggle />
 
                 <motion.div whileHover={buttonHoverEffect} whileTap={{ scale: 0.95 }}>
-                  <Button className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-400 hover:to-pink-600 text-white shadow-md hover:shadow-lg transition-all group">
+                  <Button className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-400 hover:to-pink-600 text-white shadow-md hover:shadow-lg transition-all group"
+                   onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}>
                     <HeartIcon className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform" />
                     <span className="relative">
                       Tham gia
@@ -749,8 +750,11 @@ export default function Home() {
                       whileHover={buttonHoverEffect}
                       whileTap={{ scale: 0.95 }}
                     >
-                      <Button className="bg-gradient-to-r from-pink-300 to-pink-500 hover:from-pink-400 hover:to-pink-600 text-white shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all">
-                        <Heart className="mr-2 h-4 w-4 animate-pulse" /> Tham gia nhóm
+                      <Button
+                          onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}
+                          className="bg-gradient-to-r from-pink-300 to-pink-500 hover:from-pink-400 hover:to-pink-600 text-white shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all"
+                      >
+                       <Heart className="mr-2 h-4 w-4 animate-pulse" /> Tham gia nhóm
                       </Button>
                     </motion.div>
                   </motion.div>
