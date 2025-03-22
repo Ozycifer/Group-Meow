@@ -29,6 +29,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#ffffff" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
+        <link rel="icon" href="/icon.jpg" sizes="any" />
         <Script
           src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"
           strategy="beforeInteractive"
