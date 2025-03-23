@@ -120,7 +120,7 @@ export default function Home() {
       role: "Thành viên",
       avatar: "LN",
       color: "bg-sky-200",
-      imageUrl: "/placeholder.svg?height=96&width=96&text=👼",
+      imageUrl: "/LN.jpg",
       facebook: "https://www.facebook.com/lam.ng.88226",
     },
 

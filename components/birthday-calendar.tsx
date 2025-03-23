@@ -74,7 +74,7 @@ const memberBirthdays = [
     date: "5/8",
     avatar: "LN",
     color: "bg-gradient-to-br from-gray-300 to-gray-500",
-    imageUrl: "/",
+    imageUrl: "/LN.jpg",
   },
   {
     name: "Phát Trương",
