@@ -760,7 +760,7 @@ export default function Home() {
                         {
                           icon: <MapPinIcon className="h-6 w-6 text-pink-500 dark:text-pink-300" />,
                           title: "Offline meeting 3 miền",
-                          desc: "Là điều mà hiện tại và cả tương lai không bao giờ làm được, nhưng vẫn luôn mơ ước.",
+                          desc: "Là điều mà hiện tại và cả tương lai không bao giờ làm được.",
                         },
                       ].map((item, index) => (
                         <motion.div
