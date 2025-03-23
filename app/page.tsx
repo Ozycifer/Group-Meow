@@ -21,6 +21,7 @@ import {
   Calendar,
   Volume2,
   VolumeX,
+  X,
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
@@ -39,6 +40,9 @@ export default function Home() {
 
   // Thêm state để kiểm tra thiết bị di động
   const [isMobile, setIsMobile] = useState(false)
+
+  // Thêm state để kiểm soát việc hiển thị thông báo:
+  const [showMobileNotice, setShowMobileNotice] = useState(true)
 
   const membersPerPage = 8
   const allMembers = [
@@ -323,6 +327,18 @@ export default function Home() {
       }
     }
   }, [isMobile])
+
+  // Hiển thị thông báo trên thiết bị di động
+  useEffect(() => {
+    if (isMobile && !isLoading) {
+      setShowMobileNotice(true)
+      // Tự động ẩn thông báo sau 10 giây
+      const timer = setTimeout(() => {
+        setShowMobileNotice(false)
+      }, 10000)
+      return () => clearTimeout(timer)
+    }
+  }, [isMobile, isLoading])
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-b from-yellow-50 to-orange-50 dark:from-gray-900 dark:to-gray-800">
@@ -1416,6 +1432,44 @@ export default function Home() {
               {soundEnabled ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
             </Button>
           </motion.div>
+        </motion.div>
+      )}
+
+      {/* Thông báo cho thiết bị di động */}
+      {!isLoading && isMobile && showMobileNotice && (
+        <motion.div
+          className="fixed bottom-20 left-0 right-0 mx-4 z-50"
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 50 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-pink-200 dark:border-pink-800 p-4">
+            <div className="flex items-start justify-between">
+              <div className="flex items-start">
+                <div className="flex-shrink-0 pt-0.5">
+                  <Sparkles className="h-10 w-10 text-pink-500 dark:text-pink-300" />
+                </div>
+                <div className="ml-3">
+                  <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100">Thông báo</h3>
+                  <div className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                    <p>
+                      Chế độ hiển thị sẽ đầy đủ và chi tiết hơn khi sử dụng desktop. Trải nghiệm tốt nhất với màn hình
+                      lớn!
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="ml-4 inline-flex text-gray-400 hover:text-gray-500 dark:hover:text-gray-300"
+                onClick={() => setShowMobileNotice(false)}
+              >
+                <span className="sr-only">Đóng</span>
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
         </motion.div>
       )}
     </div>
