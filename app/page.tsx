@@ -240,13 +240,13 @@ export default function Home() {
   // Tạo mảng cánh hoa với các thuộc tính ngẫu nhiên
   const petalConfigs = useMemo(() => {
     // Số lượng cánh hoa sẽ phụ thuộc vào thiết bị
-    const petalCount = isMobile ? 5 : 8
+    const petalCount = isMobile ? 2 : 8
 
     return Array.from({ length: petalCount }).map(() => ({
       left: `${Math.random() * 100}%`,
       delay: Math.random() * 5,
-      duration: isMobile ? Math.random() * 10 + 8 : Math.random() * 8 + 6, // Tăng thời gian trên mobile
-      scale: isMobile ? Math.random() * 0.3 + 0.5 : Math.random() * 0.5 + 0.8, // Giảm kích thước trên mobile
+      duration: isMobile ? Math.random() * 15 + 10 : Math.random() * 8 + 6, // Tăng thời gian trên mobile
+      scale: isMobile ? Math.random() * 0.2 + 0.3 : Math.random() * 0.5 + 0.8, // Giảm kích thước trên mobile
       rotate: Math.random() * 360,
     }))
   }, [isMobile])
@@ -292,6 +292,37 @@ export default function Home() {
     window.addEventListener("resize", checkMobile)
     return () => window.removeEventListener("resize", checkMobile)
   }, [])
+
+  // Thêm useEffect để tối ưu hiệu suất trên thiết bị di động
+  useEffect(() => {
+    if (isMobile) {
+      // Giảm số lượng hiệu ứng animation trên thiết bị di động
+      const style = document.createElement("style")
+      style.innerHTML = `
+      @media (max-width: 768px) {
+        .animate-pulse, .animate-bounce, .animate-spin {
+          animation-duration: 3s !important;
+        }
+        .blur-3xl {
+          filter: blur(20px) !important;
+        }
+        .motion-reduce {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    `
+      document.head.appendChild(style)
+
+      // Tắt các hiệu ứng không cần thiết
+      document.documentElement.classList.add("motion-reduce")
+
+      return () => {
+        document.head.removeChild(style)
+        document.documentElement.classList.remove("motion-reduce")
+      }
+    }
+  }, [isMobile])
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-b from-yellow-50 to-orange-50 dark:from-gray-900 dark:to-gray-800">
@@ -529,8 +560,10 @@ export default function Home() {
                 <ThemeToggle />
 
                 <motion.div whileHover={buttonHoverEffect} whileTap={{ scale: 0.95 }}>
-                  <Button className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-400 hover:to-pink-600 text-white shadow-md hover:shadow-lg transition-all group"
-                   onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}>
+                  <Button
+                    className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-400 hover:to-pink-600 text-white shadow-md hover:shadow-lg transition-all group"
+                    onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}
+                  >
                     <HeartIcon className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform" />
                     <span className="relative">
                       Tham gia
@@ -751,10 +784,10 @@ export default function Home() {
                       whileTap={{ scale: 0.95 }}
                     >
                       <Button
-                          onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}
-                          className="bg-gradient-to-r from-pink-300 to-pink-500 hover:from-pink-400 hover:to-pink-600 text-white shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all"
+                        onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}
+                        className="bg-gradient-to-r from-pink-300 to-pink-500 hover:from-pink-400 hover:to-pink-600 text-white shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all"
                       >
-                       <Heart className="mr-2 h-4 w-4 animate-pulse" /> Tham gia nhóm
+                        <Heart className="mr-2 h-4 w-4 animate-pulse" /> Tham gia nhóm
                       </Button>
                     </motion.div>
                   </motion.div>
@@ -1330,11 +1363,11 @@ export default function Home() {
         </>
       )}
 
-      {/* Cánh hoa rơi - chỉ hiển thị trên desktop */}
+      {/* Cánh hoa rơi - giảm số lượng trên mobile */}
       {!isLoading && (
         <div className="fixed inset-0 pointer-events-none z-50">
           <div className="absolute top-0 left-0 w-full h-full overflow-hidden">
-            {petalConfigs.map((config, index) => (
+            {petalConfigs.slice(0, isMobile ? 2 : 8).map((config, index) => (
               <motion.img
                 key={index}
                 src="/petal.png"
@@ -1352,7 +1385,7 @@ export default function Home() {
                   opacity: [0.7, 0.5, 0],
                 }}
                 transition={{
-                  duration: config.duration,
+                  duration: isMobile ? config.duration * 1.5 : config.duration,
                   repeat: Number.POSITIVE_INFINITY,
                   delay: config.delay,
                   ease: "linear",

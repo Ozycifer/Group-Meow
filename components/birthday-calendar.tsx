@@ -147,12 +147,13 @@ const monthNames = [
 
 // Hiệu ứng confetti
 const triggerConfetti = () => {
-  const end = Date.now() + 1000
+  const end = Date.now() + (isMobile ? 500 : 1000)
+  const particleCount = isMobile ? 2 : 5 // Giảm số lượng hạt trên mobile
 
   const colors = ["#ff77e1", "#ff77ff", "#a177ff", "#77b5ff", "#77ffff"]
   ;(function frame() {
     confetti({
-      particleCount: 5,
+      particleCount: particleCount,
       angle: 60,
       spread: 55,
       origin: { x: 0 },
@@ -160,7 +161,7 @@ const triggerConfetti = () => {
     })
 
     confetti({
-      particleCount: 5,
+      particleCount: particleCount,
       angle: 120,
       spread: 55,
       origin: { x: 1 },
@@ -198,6 +199,9 @@ export default function BirthdayCalendar() {
   // State để quản lý hiệu ứng
   const [showSparkles, setShowSparkles] = useState(false)
 
+  // Thêm state để kiểm tra thiết bị mobile
+  const [isMobile, setIsMobile] = useState(false)
+
   // Thêm vào sau các state hiện có
   const [likedMemories, setLikedMemories] = useState(() => {
     // Kiểm tra xem có đang ở môi trường client không
@@ -207,6 +211,13 @@ export default function BirthdayCalendar() {
     }
     return {}
   })
+
+  // Sử dụng useEffect để xác định thiết bị
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setIsMobile(window.innerWidth <= 768) // Điều chỉnh giá trị 768px theo breakpoint của bạn
+    }
+  }, [])
 
   // Cập nhật thông tin lịch khi tháng hoặc năm thay đổi
   useEffect(() => {
@@ -242,14 +253,15 @@ export default function BirthdayCalendar() {
 
   // Hiệu ứng sparkles
   useEffect(() => {
-    if (nextBirthday) {
-      const interval = setInterval(() => {
+    let interval
+    if (nextBirthday && !isMobile) {
+      interval = setInterval(() => {
         setShowSparkles((prev) => !prev)
       }, 2000)
-
-      return () => clearInterval(interval)
     }
-  }, [nextBirthday])
+
+    return () => clearInterval(interval)
+  }, [nextBirthday, isMobile])
 
   // Tìm sinh nhật gần nhất
   const findNextBirthday = () => {
@@ -360,22 +372,22 @@ export default function BirthdayCalendar() {
             </div>
 
             <div className="flex flex-col md:flex-row items-center gap-6 relative z-10">
-              <div className="relative w-49 h-28 md:w-36 md:h-36 flex-shrink-0">
+              <div className="relative w-24 h-24 md:w-36 md:h-36 flex-shrink-0">
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 animate-pulse"></div>
-                <div className="absolute inset-2 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center overflow-hidden">
+                <div className="absolute inset-1 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center overflow-hidden">
                   <Image
                     src={nextBirthday.imageUrl || `/placeholder.svg?height=100&width=100&text=${nextBirthday.avatar}`}
                     alt={nextBirthday.name}
-                    width={120}
-                    height={120}
-                    className="rounded-full object-cover"
+                    width={100}
+                    height={100}
+                    className="rounded-full object-cover w-full h-full"
                     loading="lazy"
                   />
                 </div>
 
-                {/* Hiệu ứng sparkles */}
+                {/* Hiệu ứng sparkles - giảm trên mobile */}
                 <AnimatePresence>
-                  {showSparkles && (
+                  {showSparkles && !isMobile && (
                     <>
                       <motion.div
                         initial={{ opacity: 0, scale: 0 }}
@@ -433,7 +445,6 @@ export default function BirthdayCalendar() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-pink-500 hover:text-pink-600 dark:text-pink-400 dark:hover:text-pink-300"
-                 
                 >
                   <Heart className="h-4 w-4" /> Gửi lời chúc
                 </motion.button>

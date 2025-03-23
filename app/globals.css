@@ -267,6 +267,17 @@
   .bg-gradient-to-b {
     background-size: 100% 100% !important;
   }
+
+  /* Tối ưu hiệu suất cho các animation */
+  .motion-reduce {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Tối ưu hiệu suất cho các transform */
+  .transform {
+    will-change: auto !important;
+  }
 }
 
 /* Thêm một keyframe đơn giản hơn cho thiết bị di động */
