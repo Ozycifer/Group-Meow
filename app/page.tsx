@@ -75,7 +75,7 @@ export default function Home() {
       role: "Thành viên",
       avatar: "HM",
       color: "bg-gray-200",
-      imageUrl: "/HM.webp",
+      imageUrl: "/HM12.jpg",
       objectFit: "cover",
       facebook: "https://www.facebook.com/profile.php?id=100024131404592",
     },
