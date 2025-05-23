@@ -540,7 +540,7 @@ export default function Home() {
                       </div>
                       <Button
                         className="w-full mt-4 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-pink-600 text-white"
-                        onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}
+                        onClick={() => window.open("https://www.facebook.com/yah.bw4o/", "_blank")}
                       >
                         <Heart className="mr-2 h-4 w-4" /> Tham gia ngay
                       </Button>
@@ -578,7 +578,7 @@ export default function Home() {
                 <motion.div whileHover={buttonHoverEffect} whileTap={{ scale: 0.95 }}>
                   <Button
                     className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-400 hover:to-pink-600 text-white shadow-md hover:shadow-lg transition-all group"
-                    onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}
+                    onClick={() => window.open("https://www.facebook.com/yah.bw4o/", "_blank")}
                   >
                     <HeartIcon className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform" />
                     <span className="relative">
