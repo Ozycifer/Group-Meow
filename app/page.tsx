@@ -800,7 +800,7 @@ export default function Home() {
                       whileTap={{ scale: 0.95 }}
                     >
                       <Button
-                        onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}
+                        onClick={() => window.open("https://discord.gg/E3QMBSsM2H", "_blank")}
                         className="bg-gradient-to-r from-pink-300 to-pink-500 hover:from-pink-400 hover:to-pink-600 text-white shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all"
                       >
                         <Heart className="mr-2 h-4 w-4 animate-pulse" /> Tham gia nhóm
