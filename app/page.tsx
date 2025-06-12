@@ -76,7 +76,7 @@ export default function Home() {
       role: "Thành viên",
       avatar: "HM",
       color: "bg-gray-200",
-      imageUrl: "/HM.webp",
+      imageUrl: "/HM.jpg",
       objectFit: "cover",
       facebook: "https://www.facebook.com/profile.php?id=100024131404592",
     },
@@ -542,7 +542,7 @@ export default function Home() {
                       </div>
                       <Button
                         className="w-full mt-4 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-pink-600 text-white"
-                        onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}
+                        onClick={() => window.open("https://www.facebook.com/yah.bw4o/", "_blank")}
                       >
                         <Heart className="mr-2 h-4 w-4" /> Tham gia ngay
                       </Button>
@@ -580,7 +580,7 @@ export default function Home() {
                 <motion.div whileHover={buttonHoverEffect} whileTap={{ scale: 0.95 }}>
                   <Button
                     className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-400 hover:to-pink-600 text-white shadow-md hover:shadow-lg transition-all group"
-                    onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}
+                    onClick={() => window.open("https://www.facebook.com/yah.bw4o/", "_blank")}
                   >
                     <HeartIcon className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform" />
                     <span className="relative">
@@ -802,7 +802,7 @@ export default function Home() {
                       whileTap={{ scale: 0.95 }}
                     >
                       <Button
-                        onClick={() => window.open("https://www.facebook.com/mou.guyn/", "_blank")}
+                        onClick={() => window.open("https://discord.gg/E3QMBSsM2H", "_blank")}
                         className="bg-gradient-to-r from-pink-300 to-pink-500 hover:from-pink-400 hover:to-pink-600 text-white shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all"
                       >
                         <Heart className="mr-2 h-4 w-4 animate-pulse" /> Tham gia nhóm
