@@ -29,6 +29,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion"
 import BirthdayCalendar from "@/components/birthday-calendar"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { FloatingGif } from "@/components/floating-gif"
 
 export default function Home() {
   const [currentPage, setCurrentPage] = useState(1)
@@ -409,7 +410,8 @@ export default function Home() {
           </motion.div>
         )}
       </AnimatePresence>
-
+        {/* Floating GIF Effect */}
+          <FloatingGif />
       {!isLoading && (
         <>
           {/* Header */}
