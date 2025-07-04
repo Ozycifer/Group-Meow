@@ -51,36 +51,36 @@ const memberBirthdays = [
   {
     name: "Tịnh Hương",
     date: "4/7",
-    avatar: "HM",
-    color: "bg-gradient-to-br from-gray-300 to-gray-500",
+    avatar: "TH",
+    color: "bg-gradient-to-br from-green-300 to-green-500",
     imageUrl: "/TH1.webp",
   },
   {
     name: "Hồng Phúc",
     date: "27/7",
-    avatar: "HM",
-    color: "bg-gradient-to-br from-gray-300 to-gray-500",
+    avatar: "HP",
+    color: "bg-gradient-to-br from-red-300 to-red-500",
     imageUrl: "/HP.webp",
   },
   {
     name: "Khôi Nguyên",
     date: "24/6",
     avatar: "KN",
-    color: "bg-gradient-to-br from-gray-300 to-gray-500",
+    color: "bg-gradient-to-br from-orange-300 to-orange-500",
     imageUrl: "/KN.png",
   },
   {
     name: "Lâm Nguyễn",
     date: "5/8",
     avatar: "LN",
-    color: "bg-gradient-to-br from-gray-300 to-gray-500",
+    color: "bg-gradient-to-br from-cyan-300 to-cyan-500",
     imageUrl: "/LN.jpg",
   },
   {
     name: "Phát Trương",
-    date: "21/01",
-    avatar: "LN",
-    color: "bg-gradient-to-br from-gray-300 to-gray-500",
+    date: "21/1",
+    avatar: "PT",
+    color: "bg-gradient-to-br from-indigo-300 to-indigo-500",
     imageUrl: "/PT.png",
   },
 ]
@@ -90,40 +90,40 @@ const birthdayMemories = [
   {
     id: 1,
     src: "/12.webp",
-    title: "",
+    title: "Sinh nhật Bảo Bảo 2024",
     date: "16/02/2024",
     member: "Bảo Bảo",
-    description: "",
+    description: "Buổi tiệc sinh nhật đáng nhớ với bánh kem và những người bạn thân thiết.",
     likes: 24,
     category: "2024",
   },
   {
     id: 2,
     src: "/KAnh.png",
-    title: "",
+    title: "Tiệc sinh nhật Kiều Anh",
     date: "29/11/2023",
     member: "Kiều Anh",
-    description: ".",
+    description: "Kỷ niệm tuổi mới với những món quà bất ngờ từ mọi người.",
     likes: 18,
     category: "2023",
   },
   {
     id: 3,
     src: "/Hải.png",
-    title: "",
+    title: "Văn Hải đón tuổi mới",
     date: "23/10/2023",
     member: "Văn Hải",
-    description: "",
+    description: "Buổi offline nhỏ nhưng đầy ý nghĩa cùng những người bạn thân thiết.",
     likes: 15,
     category: "2023",
   },
   {
     id: 4,
     src: "/HD.webp",
-    title: "",
+    title: "Hoàng Du & những người bạn",
     date: "26/08/2023",
     member: "Hoàng Du",
-    description: ".",
+    description: "Bữa tiệc đầy bất ngờ và niềm vui không ngừng.",
     likes: 20,
     category: "2023",
   },
@@ -147,9 +147,9 @@ const monthNames = [
 
 // Hiệu ứng confetti
 const triggerConfetti = () => {
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768
   const end = Date.now() + (isMobile ? 500 : 1000)
   const particleCount = isMobile ? 2 : 5 // Giảm số lượng hạt trên mobile
-
   const colors = ["#ff77e1", "#ff77ff", "#a177ff", "#77b5ff", "#77ffff"]
   ;(function frame() {
     confetti({
@@ -177,6 +177,7 @@ const triggerConfetti = () => {
 export default function BirthdayCalendar() {
   // Lấy ngày hiện tại
   const today = new Date()
+  const todayString = `${today.getDate()}/${today.getMonth() + 1}`
 
   // State để theo dõi tháng và năm hiện tại
   const [currentMonth, setCurrentMonth] = useState(today.getMonth())
@@ -201,6 +202,11 @@ export default function BirthdayCalendar() {
 
   // Thêm state để kiểm tra thiết bị mobile
   const [isMobile, setIsMobile] = useState(false)
+
+  // State để theo dõi sinh nhật hôm nay
+  const [todayBirthdays, setTodayBirthdays] = useState([])
+  const [showBirthdayBanner, setShowBirthdayBanner] = useState(false)
+  const [birthdayCountdown, setBirthdayCountdown] = useState("")
 
   // Thêm vào sau các state hiện có
   const [likedMemories, setLikedMemories] = useState(() => {
@@ -239,6 +245,9 @@ export default function BirthdayCalendar() {
 
     // Tìm sinh nhật gần nhất
     findNextBirthday()
+
+    // Kiểm tra sinh nhật hôm nay
+    checkTodayBirthdays()
   }, [currentMonth, currentYear])
 
   // Thêm useEffect để đồng bộ với localStorage
@@ -259,7 +268,6 @@ export default function BirthdayCalendar() {
         setShowSparkles((prev) => !prev)
       }, 2000)
     }
-
     return () => clearInterval(interval)
   }, [nextBirthday, isMobile])
 
@@ -298,6 +306,44 @@ export default function BirthdayCalendar() {
     if (birthdays.length > 0) {
       setNextBirthday(birthdays[0])
       setDaysUntilNextBirthday(birthdays[0].daysUntil)
+    }
+  }
+
+  // Kiểm tra sinh nhật hôm nay
+  const checkTodayBirthdays = () => {
+    const today = new Date()
+    const currentDay = today.getDate()
+    const currentMonth = today.getMonth() + 1
+
+    const birthdaysToday = memberBirthdays.filter((member) => {
+      const [day, month] = member.date.split("/").map(Number)
+      return day === currentDay && month === currentMonth
+    })
+
+    setTodayBirthdays(birthdaysToday)
+    setShowBirthdayBanner(birthdaysToday.length > 0)
+
+    // Nếu có sinh nhật hôm nay, tạo countdown đến cuối ngày
+    if (birthdaysToday.length > 0) {
+      const updateCountdown = () => {
+        const now = new Date()
+        const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59)
+        const timeLeft = endOfDay.getTime() - now.getTime()
+
+        if (timeLeft > 0) {
+          const hours = Math.floor(timeLeft / (1000 * 60 * 60))
+          const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60))
+          const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000)
+          setBirthdayCountdown(`${hours}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`)
+        } else {
+          setBirthdayCountdown("")
+          setShowBirthdayBanner(false)
+        }
+      }
+
+      updateCountdown()
+      const countdownInterval = setInterval(updateCountdown, 1000)
+      return () => clearInterval(countdownInterval)
     }
   }
 
@@ -445,10 +491,109 @@ export default function BirthdayCalendar() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-pink-500 hover:text-pink-600 dark:text-pink-400 dark:hover:text-pink-300"
+                  onClick={triggerConfetti}
                 >
                   <Heart className="h-4 w-4" /> Gửi lời chúc
                 </motion.button>
               </div>
+            </div>
+          </div>
+        </motion.div>
+      )}
+
+      {/* Banner sinh nhật hôm nay */}
+      {showBirthdayBanner && todayBirthdays.length > 0 && (
+        <motion.div
+          initial={{ y: 20, opacity: 0, scale: 0.9 }}
+          animate={{ y: 0, opacity: 1, scale: 1 }}
+          exit={{ y: -20, opacity: 0, scale: 0.9 }}
+          transition={{ duration: 0.6, type: "spring" }}
+          className="relative mb-8"
+        >
+          <div className="bg-gradient-to-r from-pink-100/95 to-purple-100/95 dark:from-pink-900/50 dark:to-purple-900/50 backdrop-blur-sm rounded-xl p-6 shadow-xl border-2 border-pink-300 dark:border-pink-700 max-w-4xl mx-auto overflow-hidden relative">
+            {/* Hiệu ứng nền động */}
+            <div className="absolute inset-0 overflow-hidden">
+              <div className="absolute -top-10 -left-10 w-40 h-40 bg-gradient-to-br from-pink-300/30 to-purple-400/30 rounded-full blur-xl animate-pulse"></div>
+              <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-gradient-to-br from-purple-300/30 to-pink-400/30 rounded-full blur-xl animate-pulse animation-delay-300"></div>
+            </div>
+
+            <div className="relative z-10">
+              <div className="text-center mb-4">
+                <motion.div
+                  animate={{
+                    rotate: [0, 10, -10, 0],
+                    scale: [1, 1.1, 1],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Number.POSITIVE_INFINITY,
+                    ease: "easeInOut",
+                  }}
+                  className="text-6xl mb-2"
+                >
+                  🎉
+                </motion.div>
+                <h2 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 text-transparent bg-clip-text">
+                  🎂 CHÚC MỪNG SINH NHẬT! 🎂
+                </h2>
+                <p className="text-pink-700 dark:text-pink-300 font-medium mt-2">
+                  Hôm nay là ngày đặc biệt của
+                </p>
+              </div>
+
+              <div className="flex flex-wrap justify-center gap-4 mb-4">
+                {todayBirthdays.map((member, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ scale: 0, rotate: -180 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{
+                      duration: 0.6,
+                      delay: index * 0.2,
+                      type: "spring",
+                      bounce: 0.5,
+                    }}
+                    className="flex items-center gap-3 bg-white/80 dark:bg-gray-800/80 rounded-full px-4 py-3 shadow-lg border border-pink-200 dark:border-pink-800"
+                  >
+                    <div className="relative">
+                      <div className="w-16 h-16 rounded-full overflow-hidden border-3 border-pink-400 dark:border-pink-600">
+                        <Image
+                          src={member.imageUrl || `/placeholder.svg?height=64&width=64&text=${member.avatar}`}
+                          alt={member.name}
+                          width={64}
+                          height={64}
+                          className="object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                      <motion.div
+                        animate={{ rotate: [0, 360] }}
+                        transition={{ duration: 3, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
+                        className="absolute -top-2 -right-2 text-2xl"
+                      >
+                        🌷
+                      </motion.div>
+                    </div>
+                    <div className="text-center">
+                      <h3 className="font-bold text-lg text-pink-700 dark:text-pink-300">{member.name}</h3>
+                      <p className="text-sm text-pink-600 dark:text-pink-400">{member.date}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              {birthdayCountdown && (
+                <div className="text-center">
+                  <p className="text-pink-700 dark:text-pink-300 font-medium mb-2">
+                    Thời gian còn lại của ngày sinh nhật:
+                  </p>
+                  <div className="bg-white/60 dark:bg-gray-800/60 rounded-lg px-4 py-2 inline-block">
+                    <span className="text-2xl font-bold text-pink-600 dark:text-pink-400 font-mono">
+                      {birthdayCountdown}
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </motion.div>
@@ -474,7 +619,7 @@ export default function BirthdayCalendar() {
             <Button
               variant="outline"
               size="sm"
-              className="border-blue-200 text-pink-500 hover:bg-pink-100/50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/30 font-medium"
+              className="border-blue-200 text-pink-500 hover:bg-pink-100/50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/30 font-medium bg-transparent"
               onClick={goToPreviousMonth}
             >
               <ChevronLeftIcon className="h-4 w-4 mr-1" /> Tháng trước
@@ -489,7 +634,7 @@ export default function BirthdayCalendar() {
             <Button
               variant="outline"
               size="sm"
-              className="border-blue-200 text-pink-500 hover:bg-pink-100/50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/30 font-medium"
+              className="border-blue-200 text-pink-500 hover:bg-pink-100/50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/30 font-medium bg-transparent"
               onClick={goToNextMonth}
             >
               Tháng sau <ChevronRightIcon className="h-4 w-4 ml-1" />
@@ -591,7 +736,7 @@ export default function BirthdayCalendar() {
                     className={`relative h-12 w-12 sm:h-14 sm:w-14 overflow-hidden rounded-full ${member.color} p-0.5 shadow-md`}
                   >
                     <Avatar className="h-full w-full">
-                      <AvatarImage src={member.imageUrl} alt={member.name} loading="lazy" />
+                      <AvatarImage src={member.imageUrl || "/placeholder.svg"} alt={member.name} loading="lazy" />
                       <AvatarFallback className="bg-pink-100 text-pink-500 dark:bg-pink-900 dark:text-pink-300">
                         {member.avatar}
                       </AvatarFallback>
@@ -761,7 +906,7 @@ export default function BirthdayCalendar() {
             <Button
               variant="outline"
               size="sm"
-              className="text-pink-500 border-blue-200 hover:bg-pink-100/50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/30 font-medium px-5 py-2 shadow-sm hover:shadow-md transition-all"
+              className="text-pink-500 border-blue-200 hover:bg-pink-100/50 dark:border-pink-800 dark:text-pink-400 dark:hover:bg-pink-900/30 font-medium px-5 py-2 shadow-sm hover:shadow-md transition-all bg-transparent"
               onClick={() => {
                 setShowMemoriesDialog(true)
               }}
@@ -800,4 +945,3 @@ export default function BirthdayCalendar() {
     </div>
   )
 }
-
