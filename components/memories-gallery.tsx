@@ -12,7 +12,7 @@ const birthdayMemories = [
   {
     id: 1,
     src: "/12.webp",
-    title: "Sinh nhật Bảo Bảo 2024",
+    title: "Loading...",
     date: "16/02/2024",
     member: "Bảo Bảo",
     description: "Loading...",
