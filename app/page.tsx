@@ -109,7 +109,7 @@ export default function Home() {
       role: "Thành viên",
       avatar: "PT",
       color: "bg-indigo-200",
-      imageUrl: "/PT.png",
+      imageUrl: "/gigigiig.jpg",
       facebook: "https://www.facebook.com/phat.truong.636729",
     },
     {
