@@ -53,7 +53,7 @@ export default function Home() {
       avatar: "KA",
       color: "bg-pink-400",
       imageUrl: "KA.webp",
-      facebook: "https://www.facebook.com/hyakkieu",
+      facebook: "https://www.facebook.com/vudieukieuanh",
     },
     {
       name: "Nguyễn Hải",
@@ -135,7 +135,7 @@ export default function Home() {
       avatar: "BB",
       color: "bg-gray-500",
       imageUrl: "/zxc.webp",
-      facebook: "https://www.facebook.com/mou.guyn/",
+      facebook: "https://www.facebook.com/phamdiepgiabao/",
     },
   ]
 
@@ -1312,7 +1312,7 @@ export default function Home() {
               <p className="text-center text-sm leading-loose text-gray-500 md:text-left dark:text-gray-400">
                 © 2025 Create by .{" "}
                 <a
-                  href="https://www.facebook.com/mou.guyn/"
+                  href="https://www.facebook.com/phamdiepgiabao/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-500 hover:underline dark:text-blue-400"
